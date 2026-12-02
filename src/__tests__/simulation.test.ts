@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { generateRouteFork } from '../data/regions';
 import { applyUpgradeToPlayer, createInitialPlayer, Simulation, type SimCallbacks } from '../engine/Simulation';
-import { generateZoneWorld, spawnCreatureEntity } from '../engine/WorldGenerator';
+import { generateTutorialWorld, generateZoneWorld, spawnCreatureEntity } from '../engine/WorldGenerator';
 import { getDailySeed, getWeeklySeed, SeededRNG } from '../utils/prng';
 
 function makeCallbacks(overrides: Partial<SimCallbacks> = {}): SimCallbacks {
@@ -165,5 +165,89 @@ describe('Simulation feeding, damage, upgrades & guardian mechanics', () => {
     expect(g.aiState).toBe('stunned');
     expect(g.harmony).toBe(35);
     expect(cb.onGuardianStun).toHaveBeenCalledTimes(1);
+  });
+
+  it('progresses cleanly through Tutorial, Zone 1 gate, Guardian pearl respawn, and Boss auto-clear', () => {
+    const rng = new SeededRNG(555);
+    const player = createInitialPlayer('pip', 0, null);
+
+    // 1. Tutorial early-eat + dash + gate clear
+    const tutWorld = generateTutorialWorld(rng);
+    const tutCb = makeCallbacks();
+    const tutSim = new Simulation(player, tutWorld, 'living', rng, tutCb);
+    expect(tutSim.tutorialStep).toBe('move');
+
+    // Place 4 treats right in front of player during 'move'
+    tutWorld.entities = Array.from({ length: 4 }, () =>
+      spawnCreatureEntity('plankton_puff', tutSim.player.x + 12, tutSim.player.y, rng)
+    );
+    tutSim.update(0.016, { dx: 1, dy: 0, dashPressed: false });
+    expect(tutSim.tutorialEaten).toBe(4);
+    tutSim.tutorialMovedDist = 200;
+    tutSim.update(0.016, { dx: 1, dy: 0, dashPressed: false });
+    expect(tutSim.tutorialStep).toBe('dash');
+    tutSim.update(0.016, { dx: 1, dy: 0, dashPressed: true });
+    expect(tutSim.tutorialStep).toBe('gate');
+    expect(tutWorld.exitGate.open).toBe(true);
+
+    tutSim.player.x = tutWorld.exitGate.x;
+    tutSim.player.y = tutWorld.exitGate.y;
+    tutSim.update(0.016, { dx: 0, dy: 0, dashPressed: false });
+    expect(tutCb.onZoneCleared).toHaveBeenCalledTimes(1);
+
+    // 2. Zone 1 growth opens Exit Portal and fires onZoneCleared once
+    const z1World = generateZoneWorld({
+      regionId: 'kelp_garden',
+      zoneIndex: 1,
+      totalZones: 4,
+      difficulty: 'living',
+      hazardMult: 1,
+      predatorSpeedMult: 1,
+      routeOption: null,
+      hasSanctuaryUpgrade: false,
+      playerSizeTier: 1,
+      rng
+    });
+    const z1Cb = makeCallbacks();
+    const z1Sim = new Simulation(player, z1World, 'living', rng, z1Cb);
+    z1Sim.zoneGrowth = z1World.growthGoal;
+    z1Sim.update(0.016, { dx: 0, dy: 0, dashPressed: false });
+    expect(z1World.exitGate.open).toBe(true);
+    z1Sim.player.x = z1World.exitGate.x;
+    z1Sim.player.y = z1World.exitGate.y;
+    z1Sim.update(0.016, { dx: 0, dy: 0, dashPressed: false });
+    z1Sim.update(0.016, { dx: 0, dy: 0, dashPressed: false });
+    expect(z1Cb.onZoneCleared).toHaveBeenCalledTimes(1);
+
+    // 3. Boss Zone pearl respawn + 100% Harmony auto-clear
+    const bossWorld = generateZoneWorld({
+      regionId: 'stormy_water',
+      zoneIndex: 4,
+      totalZones: 4,
+      difficulty: 'living',
+      hazardMult: 1,
+      predatorSpeedMult: 1,
+      routeOption: null,
+      hasSanctuaryUpgrade: false,
+      playerSizeTier: 2,
+      rng
+    });
+    const bossCb = makeCallbacks();
+    const bossSim = new Simulation(player, bossWorld, 'living', rng, bossCb);
+    const g = bossWorld.guardian!;
+    g.pearls[0].collected = true;
+    g.pearls[1].collected = true;
+    g.pearlRespawnTimer = 0.01;
+    bossSim.update(0.02, { dx: 0, dy: 0, dashPressed: false });
+    expect(g.pearls.filter((p) => !p.collected).length).toBe(3);
+
+    g.harmony = 100;
+    bossSim.update(0.02, { dx: 0, dy: 0, dashPressed: false });
+    expect(g.aiState).toBe('calmed');
+    expect(bossWorld.exitGate.open).toBe(true);
+    for (let i = 0; i < 40; i++) {
+      bossSim.update(0.05, { dx: 0, dy: 0, dashPressed: false });
+    }
+    expect(bossCb.onZoneCleared).toHaveBeenCalledTimes(1);
   });
 });

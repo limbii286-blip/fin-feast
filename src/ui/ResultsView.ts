@@ -1,5 +1,6 @@
 import { UPGRADE_MAP } from '../data/upgrades';
 import type { RunSummary } from '../types/game';
+import { iconSvg } from './Icons';
 
 export class ResultsView {
   private root: HTMLElement;
@@ -14,7 +15,9 @@ export class ResultsView {
         ? summary.upgrades
             .map((id) => {
               const u = UPGRADE_MAP[id];
-              return u ? `<span class="badge badge-${u.rarity}">${u.icon} ${u.name}</span>` : '';
+              return u
+                ? `<span class="badge badge-${u.rarity}">${iconSvg(u.icon, 14)} ${u.name}</span>`
+                : '';
             })
             .join(' ')
         : '<span style="color:var(--text-muted);font-size:0.88rem">No upgrades collected</span>';
@@ -22,7 +25,7 @@ export class ResultsView {
     const newAchHtml =
       summary.newAchievements.length > 0
         ? `<div class="card" style="border-color:var(--accent-gold)">
-            <strong>🏆 New Badges Unlocked:</strong>
+            <strong class="row-inline">${iconSvg('badge', 16)} New Badges Unlocked:</strong>
             <div class="row">${summary.newAchievements.map((a) => `<span class="badge badge-rare">${a}</span>`).join('')}</div>
           </div>`
         : '';
@@ -30,7 +33,7 @@ export class ResultsView {
     this.root.innerHTML = `
       <div class="panel reef-shell" style="max-width:640px">
         <div style="text-align:center;margin-bottom:16px">
-          <div style="font-size:2.4rem">${summary.victory ? '👑' : '🐚'}</div>
+          <div style="margin-bottom:6px">${iconSvg(summary.victory ? 'crown' : 'shell', 44)}</div>
           <h2 style="font-size:1.7rem;color:${summary.victory ? '#86efac' : '#fef08a'}">
             ${summary.victory ? 'Expedition Complete!' : 'Returned to Lantern Cove'}
           </h2>
@@ -50,7 +53,7 @@ export class ResultsView {
             <div>Peak Size Tier: <strong>${summary.peakSizeTier.toFixed(1)}</strong></div>
           </div>
           <div class="card">
-            <div>Shells Earned: <strong style="color:#fef08a">+${summary.shellsEarned} 🐚</strong></div>
+            <div class="row-inline">Shells Earned: <strong style="color:#fef08a" class="row-inline">+${summary.shellsEarned} ${iconSvg('shell', 15)}</strong></div>
             <div>Objectives Done: <strong>${summary.objectivesCompleted}</strong></div>
             <div>Expedition Score: <strong>${summary.score}</strong></div>
           </div>

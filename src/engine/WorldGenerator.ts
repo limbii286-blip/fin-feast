@@ -357,6 +357,8 @@ export function generateZoneWorld(params: ZoneGenParams): ZoneWorld {
         { x: cx + 320, y: cy, collected: false, phase: 3.0 },
         { x: cx, y: cy + 300, collected: false, phase: 4.5 }
       ],
+      pearlRespawnTimer: 6.5,
+      calmedTimer: 0,
       animPhase: 0
     };
   }

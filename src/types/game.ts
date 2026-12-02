@@ -166,6 +166,9 @@ export interface PlayerState {
   dashActiveTimer: number;
   invulnTimer: number;
   animPhase: number;
+  chompTimer: number;
+  comboCount: number;
+  comboTimer: number;
   dietSpecies: string[];
   feastTimer: number;
   starveTimer: number;
@@ -310,6 +313,8 @@ export interface GuardianState {
   targetY: number;
   sweepAngle: number;
   pearls: Array<{ x: number; y: number; collected: boolean; phase: number }>;
+  pearlRespawnTimer: number;
+  calmedTimer: number;
   animPhase: number;
 }
 

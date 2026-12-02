@@ -131,28 +131,28 @@ export const REEF_UPGRADES: ReefUpgradeDef[] = [
   {
     id: 'shell_garden',
     name: 'Shell Garden',
-    icon: '🐚',
+    icon: 'reef_garden',
     cost: 40,
     description: 'Grants +1 Upgrade Reroll at the start of every expedition and blooms coral in Lantern Cove.'
   },
   {
     id: 'driftwood_signpost',
     name: 'Driftwood Signpost',
-    icon: '🪧',
+    icon: 'reef_signpost',
     cost: 50,
     description: 'Reveals Secret Grotto and Healing Kelp hints clearly on Route Fork cards.'
   },
   {
     id: 'tidepool_sanctuary',
     name: 'Tidepool Sanctuary',
-    icon: '🌿',
+    icon: 'reef_sanctuary',
     cost: 65,
     description: 'Guarantees an extra Healing Kelp cluster in Zones 2 and beyond.'
   },
   {
     id: 'reef_shrine',
     name: 'Lantern Shrine',
-    icon: '🏮',
+    icon: 'reef_shrine',
     cost: 85,
     description: 'Lets you pick 1 of 2 minor Starting Blessings before departing on an expedition.'
   }
@@ -166,22 +166,22 @@ export interface AchievementDef {
 }
 
 export const ACHIEVEMENTS: AchievementDef[] = [
-  { id: 'first_feast', name: 'First Feast', icon: '🍽️', description: 'Grow to Size Tier 2 in any expedition.' },
-  { id: 'picky_eater', name: 'Reef Gourmet', icon: '🌈', description: 'Eat 4 different species in a single zone.' },
-  { id: 'smooth_sailing', name: 'Smooth Sailing', icon: '🫧', description: 'Clear a zone without taking any damage.' },
-  { id: 'outsmarted', name: 'Clever Bait', icon: '🪨', description: 'Bait Old Barnacle Maw or King Pelagia into a Coral Pillar.' },
-  { id: 'secret_seeker', name: 'Grotto Seeker', icon: '💎', description: 'Discover a hidden Secret Grotto.' },
-  { id: 'hatchling_hero', name: 'Hatchling Hero', icon: '🐣', description: 'Escort a lost baby fish safely to the exit.' },
-  { id: 'courier_tide', name: 'Tide Courier', icon: '📦', description: 'Deliver a Pearl Parcel to the exit reef.' },
-  { id: 'tiny_terror', name: 'Curious Mutation', icon: '🔮', description: 'Complete an expedition while carrying an Abyssal Mutation.' },
-  { id: 'reef_champion', name: 'Storm Calmer', icon: '👑', description: 'Complete a Standard Expedition and calm King Pelagia.' },
-  { id: 'deep_voyager', name: 'Deep Voyager', icon: '🌊', description: 'Complete a 5-zone Deep Voyage.' },
-  { id: 'daily_navigator', name: 'Daily Navigator', icon: '📅', description: 'Complete a Daily or Weekly Tide challenge.' },
-  { id: 'full_journal', name: 'Ocean Naturalist', icon: '📖', description: 'Record 12 or more creatures in your Sea Journal.' }
+  { id: 'first_feast', name: 'First Feast', icon: 'ach_feast', description: 'Grow to Size Tier 2 in any expedition.' },
+  { id: 'picky_eater', name: 'Reef Gourmet', icon: 'ach_gourmet', description: 'Eat 4 different species in a single zone.' },
+  { id: 'smooth_sailing', name: 'Smooth Sailing', icon: 'ach_sail', description: 'Clear a zone without taking any damage.' },
+  { id: 'outsmarted', name: 'Clever Bait', icon: 'ach_bait', description: 'Bait Old Barnacle Maw or King Pelagia into a Coral Pillar.' },
+  { id: 'secret_seeker', name: 'Grotto Seeker', icon: 'ach_grotto', description: 'Discover a hidden Secret Grotto.' },
+  { id: 'hatchling_hero', name: 'Hatchling Hero', icon: 'ach_hatchling', description: 'Escort a lost baby fish safely to the exit.' },
+  { id: 'courier_tide', name: 'Tide Courier', icon: 'ach_courier', description: 'Deliver a Pearl Parcel to the exit reef.' },
+  { id: 'tiny_terror', name: 'Curious Mutation', icon: 'ach_mutation', description: 'Complete an expedition while carrying an Abyssal Mutation.' },
+  { id: 'reef_champion', name: 'Storm Calmer', icon: 'ach_champion', description: 'Complete a Standard Expedition and calm King Pelagia.' },
+  { id: 'deep_voyager', name: 'Deep Voyager', icon: 'ach_deep', description: 'Complete a 5-zone Deep Voyage.' },
+  { id: 'daily_navigator', name: 'Daily Navigator', icon: 'ach_daily', description: 'Complete a Daily or Weekly Tide challenge.' },
+  { id: 'full_journal', name: 'Ocean Naturalist', icon: 'ach_journal', description: 'Record 12 or more creatures in your Sea Journal.' }
 ];
 
 export const STARTING_BLESSINGS = [
-  { id: 'bless_heart', name: 'Warm Tide', desc: '+1 Max Heart for this expedition', icon: '❤️' },
-  { id: 'bless_fins', name: 'Brisk Current', desc: '+10% Swim Speed & -15% Dash Cooldown', icon: '💨' },
-  { id: 'bless_shells', name: 'Lucky Pearl', desc: '+20% Shell drops this expedition', icon: '🐚' }
+  { id: 'bless_heart', name: 'Warm Tide', desc: '+1 Max Heart for this expedition', icon: 'heart' },
+  { id: 'bless_fins', name: 'Brisk Current', desc: '+10% Swim Speed & -15% Dash Cooldown', icon: 'upg_siphon' },
+  { id: 'bless_shells', name: 'Lucky Pearl', desc: '+20% Shell drops this expedition', icon: 'shell' }
 ];

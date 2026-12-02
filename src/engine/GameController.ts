@@ -43,6 +43,7 @@ export class GameController {
   private visitedRegions: RegionId[] = [];
   private rerollsLeft = 1;
   private pendingUpgradeChoices: UpgradeDef[] = [];
+  private pendingRouteOptions: [RouteOption, RouteOption] | null = null;
   private peakSizeTier = 1.0;
   private newJournalEntries: string[] = [];
   private newAchievements: string[] = [];
@@ -70,6 +71,10 @@ export class GameController {
         const idx = Number(e.code.replace('Digit', '')) - 1;
         const choice = this.pendingUpgradeChoices[idx];
         if (choice) this.pickUpgrade(choice.id);
+      } else if (this.screen === 'ROUTE_PICK' && ['Digit1', 'Digit2'].includes(e.code) && this.pendingRouteOptions) {
+        const idx = Number(e.code.replace('Digit', '')) - 1;
+        const opt = this.pendingRouteOptions[idx];
+        if (opt) this.selectRoute(opt);
       }
     });
 
@@ -95,6 +100,13 @@ export class GameController {
       const pScreen = this.renderer.getPlayerScreenPos(this.sim.player);
       const inputVec = this.input.getInput(pScreen.x, pScreen.y, true);
       this.sim.update(dt, inputVec);
+
+      // update() may have transitioned to REEF, UPGRADE_PICK, or RESULTS
+      if ((this.screen !== 'PLAYING' && this.screen !== 'TUTORIAL') || !this.sim) {
+        requestAnimationFrame((t) => this.loop(t));
+        return;
+      }
+
       this.peakSizeTier = Math.max(this.peakSizeTier, this.sim.player.sizeTier);
 
       this.renderer.renderWorld(dt, this.sim, save, this.runModifier?.extraDarkness ?? 0);
@@ -371,6 +383,7 @@ export class GameController {
 
     // Open Upgrade Picker
     this.screen = 'UPGRADE_PICK';
+    this.ui.clearHud();
     this.input.clearTransient();
     const diff = DIFFICULTIES[this.runConfig.difficulty];
     const forceMut = this.zoneIndex === 1 && Boolean(this.runModifier?.forceMutationFirst);
@@ -424,6 +437,7 @@ export class GameController {
     if (!this.sim) return;
     this.zoneIndex += 1;
     this.screen = 'ROUTE_PICK';
+    this.ui.clearHud();
     const options = generateRouteFork(
       this.zoneIndex,
       this.totalZones,
@@ -431,15 +445,21 @@ export class GameController {
       this.runRng,
       this.visitedRegions
     );
+    this.pendingRouteOptions = options;
     const hasSignpost = this.saveManager.getData().unlockedReefUpgrades.includes('driftwood_signpost');
-    this.ui.renderRoutePicker(options, this.zoneIndex, this.totalZones, hasSignpost, (opt) => {
-      this.currentRegion = opt.regionId;
-      this.visitedRegions.push(opt.regionId);
-      this.audio.playRegionEnter();
-      if (this.sim) {
-        this.launchZone(this.sim.player, opt);
-      }
-    });
+    this.ui.renderRoutePicker(options, this.zoneIndex, this.totalZones, hasSignpost, (opt) =>
+      this.selectRoute(opt)
+    );
+  }
+
+  private selectRoute(opt: RouteOption): void {
+    this.pendingRouteOptions = null;
+    this.currentRegion = opt.regionId;
+    this.visitedRegions.push(opt.regionId);
+    this.audio.playRegionEnter();
+    if (this.sim) {
+      this.launchZone(this.sim.player, opt);
+    }
   }
 
   private finishExpedition(victory: boolean): void {
@@ -516,7 +536,7 @@ export class GameController {
   private tryUnlockAchievement(id: string): void {
     if (this.saveManager.unlockAchievement(id)) {
       const def = ACHIEVEMENTS.find((a) => a.id === id);
-      const label = def ? `${def.icon} ${def.name}` : id;
+      const label = def ? def.name : id;
       this.newAchievements.push(label);
       this.ui.showToast(`Badge Unlocked: ${label}!`);
       this.saveManager.save();

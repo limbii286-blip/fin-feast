@@ -4,8 +4,10 @@ import type {
   Entity,
   FishId,
   HatId,
+  Obstacle,
   PatternId,
   PlayerState,
+  RegionId,
   SaveData,
   SettingsData
 } from '../types/game';
@@ -78,78 +80,87 @@ export class Renderer {
 
     const reg = REGIONS.kelp_garden;
     const grad = ctx.createLinearGradient(0, 0, 0, this.height);
-    grad.addColorStop(0, '#1d7588');
-    grad.addColorStop(1, '#0b3144');
+    grad.addColorStop(0, '#1e7f96');
+    grad.addColorStop(0.55, '#124e66');
+    grad.addColorStop(1, '#082636');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, this.width, this.height);
 
+    // Distant parallax coral ridges
+    this.drawParallaxBackdrop('kelp_garden', 0, save.settings.reducedFx);
+
     // Caustics
     if (!save.settings.reducedFx) {
-      ctx.save();
-      ctx.globalAlpha = 0.1;
-      ctx.fillStyle = '#a5f3fc';
-      for (let i = 0; i < 6; i++) {
-        const x = ((i * 260 + this.time * 24) % (this.width + 240)) - 120;
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x + 90, 0);
-        ctx.lineTo(x - 40, this.height);
-        ctx.lineTo(x - 130, this.height);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
+      this.drawCaustics(0.11, 0);
+      this.drawAmbientMotes(18, 0);
     }
 
-    // Reef floor
-    ctx.fillStyle = '#124559';
+    // Layered reef floor
+    ctx.fillStyle = '#0f3f52';
     ctx.beginPath();
     ctx.moveTo(0, this.height);
-    for (let x = 0; x <= this.width + 80; x += 80) {
-      const y = this.height - 85 + Math.sin(x * 0.008 + 1.2) * 22;
+    for (let x = 0; x <= this.width + 80; x += 60) {
+      const y = this.height - 92 + Math.sin(x * 0.008 + 1.2) * 24;
       ctx.lineTo(x, y);
     }
     ctx.lineTo(this.width, this.height);
     ctx.closePath();
     ctx.fill();
 
-    // Swaying reef kelp
+    ctx.fillStyle = '#185468';
+    ctx.beginPath();
+    ctx.moveTo(0, this.height);
+    for (let x = 0; x <= this.width + 80; x += 60) {
+      const y = this.height - 54 + Math.cos(x * 0.011 + 0.5) * 16;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(this.width, this.height);
+    ctx.closePath();
+    ctx.fill();
+
+    // Decorative coral tufts & swaying kelp
     for (let i = 0; i < 9; i++) {
       const kx = (i + 0.5) * (this.width / 9);
-      const ky = this.height - 65;
-      this.drawKelpFrond(kx, ky, 95 + (i % 3) * 28, reg.kelpColor, i * 0.8);
+      const ky = this.height - 58;
+      this.drawKelpFrond(kx, ky, 98 + (i % 3) * 32, reg.kelpColor, i * 0.8);
+      if (i % 2 === 0) {
+        this.drawCoralTuft(kx + 28, ky + 16, 16, i % 4 === 0 ? '#fb7185' : '#fbbf24');
+      }
     }
 
     // Visual Reef Upgrades in Lantern Cove
     if (save.unlockedReefUpgrades.includes('shell_garden')) {
       for (let i = 0; i < 5; i++) {
-        const sx = this.width * (0.15 + i * 0.18);
-        const sy = this.height - 55 + (i % 2) * 12;
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.arc(sx, sy, 8, 0, Math.PI * 2);
-        ctx.fill();
+        const sx = this.width * (0.14 + i * 0.18);
+        const sy = this.height - 46 + (i % 2) * 12;
+        this.drawScallopShell(sx, sy, 11);
       }
     }
     if (save.unlockedReefUpgrades.includes('reef_shrine')) {
-      const lx = this.width * 0.82;
-      const ly = this.height - 135;
-      ctx.fillStyle = 'rgba(253, 224, 71, 0.18)';
+      const lx = this.width * 0.84;
+      const ly = this.height - 130;
+      const glow = ctx.createRadialGradient(lx, ly, 4, lx, ly, 68 + Math.sin(this.time * 2) * 6);
+      glow.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+      glow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+      ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(lx, ly, 58 + Math.sin(this.time * 2) * 6, 0, Math.PI * 2);
+      ctx.arc(lx, ly, 72, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#fbbf24';
+      ctx.fillStyle = '#fde047';
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(lx, ly, 14, 0, Math.PI * 2);
+      ctx.roundRect(lx - 10, ly - 14, 20, 26, 6);
       ctx.fill();
+      ctx.stroke();
     }
 
     // Populate swimmers matching unlocked fish
     if (this.reefSwimmers.length !== save.unlockedFish.length) {
       this.reefSwimmers = save.unlockedFish.map((fid, idx) => ({
-        x: this.width * (0.25 + idx * 0.18),
-        y: this.height * (0.35 + (idx % 2) * 0.2),
-        vx: (idx % 2 === 0 ? 1 : -1) * 55,
+        x: this.width * (0.22 + idx * 0.19),
+        y: this.height * (0.34 + (idx % 2) * 0.22),
+        vx: (idx % 2 === 0 ? 1 : -1) * 58,
         vy: 12,
         angle: idx % 2 === 0 ? 0 : Math.PI,
         fishId: fid,
@@ -159,7 +170,7 @@ export class Renderer {
     }
 
     for (const sw of this.reefSwimmers) {
-      sw.phase += dt * 4;
+      sw.phase += dt * 4.5;
       sw.x += sw.vx * dt;
       sw.y += Math.sin(this.time * 1.5 + sw.phase) * 18 * dt;
       if (sw.x < 90) {
@@ -174,13 +185,15 @@ export class Renderer {
       this.drawFishSprite(
         sw.x,
         sw.y,
-        isEquipped ? 28 : 22,
+        isEquipped ? 29 : 22,
         sw.angle,
         sw.phase,
+        sw.fishId,
         isEquipped ? save.equipped.palette : sw.palette,
         isEquipped ? save.equipped.pattern : 'solid',
         isEquipped ? save.equipped.hat : 'none',
-        false
+        false,
+        0
       );
     }
 
@@ -227,22 +240,11 @@ export class Renderer {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, this.width, this.height);
 
-    // 2. Parallax Silhouettes & Caustics
-    if (!settings.reducedFx && reg.causticAlpha > 0) {
-      ctx.save();
-      ctx.globalAlpha = reg.causticAlpha;
-      ctx.fillStyle = '#bae6fd';
-      for (let i = 0; i < 6; i++) {
-        const bx = ((i * 290 + this.time * 18 - this.camX * 0.25) % (this.width + 300)) - 150;
-        ctx.beginPath();
-        ctx.moveTo(bx, 0);
-        ctx.lineTo(bx + 80, 0);
-        ctx.lineTo(bx - 60, this.height);
-        ctx.lineTo(bx - 140, this.height);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
+    // 2. Parallax Silhouettes, Caustics & Ambient Motes
+    this.drawParallaxBackdrop(world.regionId, this.camX, settings.reducedFx);
+    if (!settings.reducedFx) {
+      if (reg.causticAlpha > 0) this.drawCaustics(reg.causticAlpha, this.camX);
+      this.drawAmbientMotes(22, this.camX * 0.4);
     }
 
     // World space transform
@@ -251,10 +253,12 @@ export class Renderer {
     ctx.scale(this.camZoom, this.camZoom);
     ctx.translate(-this.camX, -this.camY);
 
-    // World border reef frame
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(8, 8, world.width - 16, world.height - 16);
+    // Soft reef boundary frame
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.roundRect(10, 10, world.width - 20, world.height - 20, 28);
+    ctx.stroke();
 
     // 3. Current Lanes
     for (const c of world.currents) {
@@ -265,24 +269,29 @@ export class Renderer {
       ctx.save();
       ctx.translate(c.x1, c.y1);
       ctx.rotate(angle);
-      ctx.fillStyle = 'rgba(125, 211, 252, 0.11)';
+      const laneGrad = ctx.createLinearGradient(0, -c.width / 2, 0, c.width / 2);
+      laneGrad.addColorStop(0, 'rgba(125, 211, 252, 0.02)');
+      laneGrad.addColorStop(0.5, 'rgba(125, 211, 252, 0.16)');
+      laneGrad.addColorStop(1, 'rgba(125, 211, 252, 0.02)');
+      ctx.fillStyle = laneGrad;
       ctx.beginPath();
       ctx.roundRect(0, -c.width / 2, len, c.width, c.width / 2);
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.42)';
-      ctx.lineWidth = 3;
-      const offset = ((this.time * 70 * sign) % 60 + 60) % 60;
-      for (let cx = offset; cx < len - 24; cx += 60) {
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+      ctx.lineWidth = 2.8;
+      ctx.lineCap = 'round';
+      const offset = ((this.time * 78 * sign) % 64 + 64) % 64;
+      for (let cx = offset; cx < len - 24; cx += 64) {
         ctx.beginPath();
         if (sign > 0) {
-          ctx.moveTo(cx - 10, -14);
+          ctx.moveTo(cx - 10, -13);
           ctx.lineTo(cx + 8, 0);
-          ctx.lineTo(cx - 10, 14);
+          ctx.lineTo(cx - 10, 13);
         } else {
-          ctx.moveTo(cx + 10, -14);
+          ctx.moveTo(cx + 10, -13);
           ctx.lineTo(cx - 8, 0);
-          ctx.lineTo(cx + 10, 14);
+          ctx.lineTo(cx + 10, 13);
         }
         ctx.stroke();
       }
@@ -293,117 +302,69 @@ export class Renderer {
     if (world.grotto) {
       const g = world.grotto;
       ctx.save();
-      ctx.fillStyle = g.discovered ? 'rgba(253, 224, 71, 0.18)' : 'rgba(167, 139, 250, 0.16)';
+      const gGlow = ctx.createRadialGradient(g.x, g.y, 6, g.x, g.y, g.radius);
+      gGlow.addColorStop(0, g.discovered ? 'rgba(253, 224, 71, 0.25)' : 'rgba(196, 181, 253, 0.34)');
+      gGlow.addColorStop(1, 'rgba(167, 139, 250, 0)');
+      ctx.fillStyle = gGlow;
       ctx.beginPath();
       ctx.arc(g.x, g.y, g.radius, 0, Math.PI * 2);
       ctx.fill();
+
       ctx.strokeStyle = g.discovered ? '#fde047' : '#c4b5fd';
       ctx.lineWidth = 3;
       ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.arc(g.x, g.y, g.radius * 0.85, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = '#fef08a';
       ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(g.discovered ? 'Grotto Cleared' : '✦ Secret Grotto', g.x, g.y - g.radius - 10);
+      ctx.fillText(g.discovered ? 'Grotto Cleared' : 'Secret Grotto', g.x, g.y - g.radius - 10);
       ctx.restore();
     }
 
-    // 5. Exit Gate
-    const gate = world.exitGate;
-    ctx.save();
-    const pulse = 1 + Math.sin(gate.pulsePhase) * 0.08;
-    ctx.strokeStyle = gate.open ? '#4ade80' : '#94a3b8';
-    ctx.fillStyle = gate.open ? 'rgba(74, 222, 128, 0.2)' : 'rgba(148, 163, 184, 0.12)';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(gate.x, gate.y, gate.radius * pulse, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(gate.open ? 'EXIT OPEN' : 'EXIT LOCKED', gate.x, gate.y + 4);
-    ctx.restore();
+    // 5. Ornate Exit Vortex Portal
+    this.drawExitPortal(sim);
 
     // 6. Kelp Patches
     for (const kp of world.kelpPatches) {
       ctx.save();
-      ctx.fillStyle = kp.healing && !kp.used ? 'rgba(74, 222, 128, 0.16)' : 'rgba(63, 185, 132, 0.12)';
+      ctx.fillStyle = kp.healing && !kp.used ? 'rgba(74, 222, 128, 0.16)' : 'rgba(63, 185, 132, 0.1)';
       ctx.beginPath();
       ctx.arc(kp.x, kp.y, kp.radius, 0, Math.PI * 2);
       ctx.fill();
       for (let i = -2; i <= 2; i++) {
         this.drawKelpFrond(
           kp.x + i * 14,
-          kp.y + kp.radius * 0.5,
-          kp.radius * 1.15,
+          kp.y + kp.radius * 0.55,
+          kp.radius * 1.2,
           kp.healing && !kp.used ? '#4ade80' : reg.kelpColor,
-          kp.swayOffset + i * 0.5
+          kp.swayOffset + i * 0.55
         );
       }
       if (kp.healing && !kp.used) {
         ctx.fillStyle = '#86efac';
-        ctx.font = 'bold 14px sans-serif';
+        ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('♥ Heal Kelp', kp.x, kp.y - kp.radius - 6);
+        ctx.fillText('+ Heal Kelp', kp.x, kp.y - kp.radius - 8);
       }
       ctx.restore();
     }
 
-    // 7. Obstacles / Coral Pillars
+    // 7. Organic Obstacles / Coral Pillars
     for (const obs of world.obstacles) {
-      ctx.save();
-      ctx.fillStyle = obs.hitFlash > 0 ? '#fef08a' : obs.color;
-      ctx.strokeStyle = obs.accent;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.arc(obs.x, obs.y, obs.radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      if (obs.kind === 'coral_pillar' || obs.kind === 'barrel') {
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.25)';
-        ctx.beginPath();
-        ctx.arc(obs.x, obs.y, obs.radius * 0.55, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
+      this.drawObstacle(obs);
     }
 
-    // 8. Power Orbs & Shell Pickups
+    // 8. Power Orbs & Illustrated Shell Pickups
     for (const orb of world.powerOrbs) {
       if (orb.collected) continue;
-      const by = orb.y + Math.sin(orb.bobPhase) * 5;
-      const col =
-        orb.kind === 'current_surge'
-          ? '#38bdf8'
-          : orb.kind === 'bubble_shield'
-            ? '#a5f3fc'
-            : orb.kind === 'pearl_magnet'
-              ? '#fde047'
-              : '#4ade80';
-      ctx.save();
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.arc(orb.x, by, orb.radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-      ctx.restore();
+      this.drawPowerOrb(orb.x, orb.y + Math.sin(orb.bobPhase) * 5, orb.radius, orb.kind);
     }
 
     for (const sp of sim.shellPickups) {
-      const by = sp.y + Math.sin(sp.bobPhase) * 3;
-      ctx.save();
-      ctx.fillStyle = '#fde68a';
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(sp.x, by, sp.radius, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
+      this.drawScallopShell(sp.x, sp.y + Math.sin(sp.bobPhase) * 3, sp.radius + 1);
     }
 
     // 9. Escort Hatchling / Parcel
@@ -411,9 +372,13 @@ export class Renderer {
       const esc = world.escort;
       ctx.save();
       if (esc.kind === 'hatchling') {
-        this.drawFishSprite(esc.x, esc.y, 13, esc.angle, this.time * 6, 'coral', 'solid', 'none', false);
+        this.drawFishSprite(esc.x, esc.y, 13, esc.angle, this.time * 6, 'pip', 'coral', 'solid', 'none', false, 0);
       } else {
-        ctx.fillStyle = '#fde047';
+        const g = ctx.createRadialGradient(esc.x - 3, esc.y - 3, 2, esc.x, esc.y, 14);
+        g.addColorStop(0, '#ffffff');
+        g.addColorStop(0.5, '#fef08a');
+        g.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(esc.x, esc.y, 13, 0, Math.PI * 2);
         ctx.fill();
@@ -434,13 +399,17 @@ export class Renderer {
     for (const dec of sim.decoys) {
       ctx.save();
       ctx.globalAlpha = Math.min(1, dec.life);
-      ctx.fillStyle = 'rgba(165, 243, 252, 0.55)';
+      ctx.fillStyle = 'rgba(165, 243, 252, 0.45)';
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(dec.x, dec.y, dec.radius, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.beginPath();
+      ctx.arc(dec.x - dec.radius * 0.3, dec.y - dec.radius * 0.3, dec.radius * 0.22, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
 
@@ -506,6 +475,8 @@ export class Renderer {
     for (const ft of sim.floatingTexts) {
       ctx.save();
       ctx.globalAlpha = clamp(ft.life / ft.maxLife, 0, 1);
+      ctx.fillStyle = 'rgba(6, 24, 38, 0.7)';
+      ctx.fillText(ft.text, ft.x + 1, ft.y + 1);
       ctx.fillStyle = ft.color;
       ctx.fillText(ft.text, ft.x, ft.y);
       ctx.restore();
@@ -526,13 +497,299 @@ export class Renderer {
     }
 
     // 17. Compass Edge Indicators
-    if (gate.open) {
-      this.drawCompassArrow(gate.x, gate.y, '#4ade80', 'EXIT');
+    if (world.exitGate.open) {
+      this.drawCompassArrow(world.exitGate.x, world.exitGate.y, '#4ade80', 'EXIT');
     }
     if (world.grotto && !world.grotto.discovered && sim.hasUpgrade('risk_compass')) {
       this.drawCompassArrow(world.grotto.x, world.grotto.y, '#fde047', 'GROTTO');
     }
 
+    // 18. Ocean Radar Minimap (desktop / non-touch-cramped viewports)
+    if (this.width >= 680) {
+      this.drawMinimap(sim);
+    }
+
+    ctx.restore();
+  }
+
+  private drawParallaxBackdrop(regionId: RegionId, camX: number, reducedFx: boolean): void {
+    const ctx = this.ctx;
+    const reg = REGIONS[regionId];
+    ctx.save();
+    ctx.fillStyle = reg.silhouetteColor;
+    ctx.globalAlpha = 0.48;
+
+    // Distant rolling reef ridge
+    ctx.beginPath();
+    ctx.moveTo(0, this.height);
+    const shift = camX * 0.14;
+    for (let x = 0; x <= this.width + 60; x += 60) {
+      const wx = x + shift;
+      const ridge =
+        this.height * 0.78 +
+        Math.sin(wx * 0.004) * 38 +
+        Math.cos(wx * 0.0095) * 22;
+      ctx.lineTo(x, ridge);
+    }
+    ctx.lineTo(this.width, this.height);
+    ctx.closePath();
+    ctx.fill();
+
+    // Region-specific silhouettes
+    if (regionId === 'shipwreck_maze') {
+      ctx.globalAlpha = 0.25;
+      for (let i = 0; i < 4; i++) {
+        const sx = ((i * 380 - camX * 0.2) % (this.width + 260) + (this.width + 260)) % (this.width + 260) - 130;
+        ctx.fillRect(sx, this.height * 0.42, 16, this.height * 0.58);
+        ctx.fillRect(sx - 24, this.height * 0.52, 64, 12);
+      }
+    } else if (regionId === 'biolume_trench' && !reducedFx) {
+      ctx.globalAlpha = 0.4;
+      for (let i = 0; i < 6; i++) {
+        const cx = ((i * 250 - camX * 0.18) % (this.width + 160) + (this.width + 160)) % (this.width + 160) - 80;
+        const cy = this.height * (0.28 + (i % 3) * 0.2);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(54, 214, 195, 0.16)' : 'rgba(192, 132, 252, 0.16)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 24 + Math.sin(this.time * 1.5 + i) * 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  private drawCaustics(alpha: number, camX: number): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#bae6fd';
+    for (let i = 0; i < 6; i++) {
+      const bx =
+        ((i * 290 + this.time * 18 - camX * 0.25) % (this.width + 320) + (this.width + 320)) %
+          (this.width + 320) -
+        160;
+      ctx.beginPath();
+      ctx.moveTo(bx, 0);
+      ctx.lineTo(bx + 85, 0);
+      ctx.lineTo(bx - 65, this.height);
+      ctx.lineTo(bx - 150, this.height);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  private drawAmbientMotes(count: number, offsetX: number): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.fillStyle = 'rgba(224, 242, 254, 0.35)';
+    for (let i = 0; i < count; i++) {
+      const mx = ((i * 173 - offsetX + Math.sin(this.time + i) * 18) % this.width + this.width) % this.width;
+      const my = ((i * 97 - this.time * (14 + (i % 4) * 5)) % this.height + this.height) % this.height;
+      ctx.beginPath();
+      ctx.arc(mx, my, 1.5 + (i % 3) * 0.9, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  private drawObstacle(obs: Obstacle): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.translate(obs.x, obs.y);
+
+    if (obs.kind === 'wreck_beam') {
+      ctx.rotate((obs.x % 5) * 0.25 - 0.5);
+      ctx.fillStyle = obs.hitFlash > 0 ? '#fef08a' : obs.color;
+      ctx.strokeStyle = obs.accent;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.roundRect(-obs.radius, -obs.radius * 0.52, obs.radius * 2, obs.radius * 1.04, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-obs.radius * 0.7, 0);
+      ctx.lineTo(obs.radius * 0.7, 0);
+      ctx.stroke();
+    } else {
+      // Organic multi-lobe boulder / pillar
+      const grad = ctx.createRadialGradient(-obs.radius * 0.3, -obs.radius * 0.3, obs.radius * 0.15, 0, 0, obs.radius);
+      grad.addColorStop(0, obs.hitFlash > 0 ? '#fef08a' : obs.accent);
+      grad.addColorStop(1, obs.hitFlash > 0 ? '#fbbf24' : obs.color);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      const lobes = 9;
+      for (let i = 0; i <= lobes; i++) {
+        const a = (i / lobes) * Math.PI * 2;
+        const wob = 0.88 + 0.14 * Math.sin(i * 2.7 + obs.x * 0.05);
+        const rx = Math.cos(a) * obs.radius * wob;
+        const ry = Math.sin(a) * obs.radius * wob;
+        if (i === 0) ctx.moveTo(rx, ry);
+        else ctx.lineTo(rx, ry);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      if (obs.kind === 'coral_pillar' || obs.kind === 'barrel') {
+        const pulse = 0.5 + 0.5 * Math.sin(this.time * 4);
+        ctx.strokeStyle = `rgba(251, 191, 36, ${0.35 + pulse * 0.45})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, obs.radius + 6 + pulse * 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.3)';
+        ctx.beginPath();
+        ctx.arc(0, 0, obs.radius * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        this.drawCoralTuft(-obs.radius * 0.3, -obs.radius * 0.35, 11, '#fb7185');
+      }
+    }
+
+    ctx.restore();
+  }
+
+  private drawCoralTuft(x: number, y: number, size: number, color: string): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = Math.max(2.5, size * 0.25);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - size * 0.45, y - size * 0.85);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + size * 0.1, y - size);
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + size * 0.5, y - size * 0.7);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  private drawExitPortal(sim: Simulation): void {
+    const gate = sim.world.exitGate;
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.translate(gate.x, gate.y);
+
+    const pulse = 1 + Math.sin(gate.pulsePhase) * 0.06;
+    const r = gate.radius * pulse;
+
+    // Outer progress ring when locked
+    if (!gate.open && !sim.world.guardian && !sim.world.isTutorial && sim.world.growthGoal > 0) {
+      const pct = clamp(sim.zoneGrowth / sim.world.growthGoal, 0, 1);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(0, 0, r + 6, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.beginPath();
+      ctx.arc(0, 0, r + 6, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Portal vortex
+    const vGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, r);
+    if (gate.open) {
+      vGrad.addColorStop(0, 'rgba(167, 243, 208, 0.9)');
+      vGrad.addColorStop(0.6, 'rgba(45, 212, 191, 0.45)');
+      vGrad.addColorStop(1, 'rgba(16, 185, 129, 0.08)');
+    } else {
+      vGrad.addColorStop(0, 'rgba(148, 163, 184, 0.3)');
+      vGrad.addColorStop(1, 'rgba(71, 85, 105, 0.08)');
+    }
+    ctx.fillStyle = vGrad;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rotating swirl arcs
+    ctx.save();
+    ctx.rotate(this.time * (gate.open ? 2.4 : 0.6));
+    ctx.strokeStyle = gate.open ? '#4ade80' : '#94a3b8';
+    ctx.lineWidth = 3.5;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.72, (i * Math.PI * 2) / 3, (i * Math.PI * 2) / 3 + 1.2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Twin carved reef pillars flanking gate
+    ctx.fillStyle = '#3b5c69';
+    ctx.strokeStyle = '#94d2bd';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(-r - 12, -26, 14, 52, 6);
+    ctx.roundRect(r - 2, -26, 14, 52, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(gate.open ? 'EXIT OPEN' : 'LOCKED', 0, r + 20);
+    ctx.restore();
+  }
+
+  private drawPowerOrb(x: number, y: number, r: number, kind: string): void {
+    const ctx = this.ctx;
+    const col =
+      kind === 'current_surge'
+        ? '#38bdf8'
+        : kind === 'bubble_shield'
+          ? '#a5f3fc'
+          : kind === 'pearl_magnet'
+            ? '#fde047'
+            : '#4ade80';
+    ctx.save();
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 2, x, y, r * 1.4);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.45, col);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 1.35, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.82, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  private drawScallopShell(x: number, y: number, r: number): void {
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = '#fde68a';
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(0, r * 0.75);
+    ctx.arc(0, 0, r, Math.PI * 0.85, Math.PI * 0.15, false);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = '#b45309';
+    ctx.lineWidth = 1;
+    for (let i = -1; i <= 1; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, r * 0.65);
+      ctx.lineTo(i * r * 0.48, -r * 0.65);
+      ctx.stroke();
+    }
     ctx.restore();
   }
 
@@ -552,7 +809,7 @@ export class Renderer {
     ctx.rotate(angle);
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(14, 0);
+    ctx.moveTo(15, 0);
     ctx.lineTo(-10, -9);
     ctx.lineTo(-6, 0);
     ctx.lineTo(-10, 9);
@@ -565,6 +822,73 @@ export class Renderer {
     ctx.restore();
   }
 
+  private drawMinimap(sim: Simulation): void {
+    const ctx = this.ctx;
+    const w = sim.world;
+    const r = 50;
+    const cx = this.width - r - 18;
+    const cy = this.height - r - 18;
+    const scaleX = (r * 1.72) / w.width;
+    const scaleY = (r * 1.72) / w.height;
+    const scale = Math.min(scaleX, scaleY);
+
+    const mapX = (wx: number) => cx + (wx - w.width / 2) * scale;
+    const mapY = (wy: number) => cy + (wy - w.height / 2) * scale;
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(7, 25, 38, 0.72)';
+    ctx.strokeStyle = 'rgba(148, 226, 255, 0.32)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 2, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Healing kelp dots
+    for (const kp of w.kelpPatches) {
+      if (kp.healing && !kp.used) {
+        ctx.fillStyle = '#4ade80';
+        ctx.beginPath();
+        ctx.arc(mapX(kp.x), mapY(kp.y), 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Secret grotto
+    if (w.grotto && (w.grotto.discovered || sim.hasUpgrade('risk_compass'))) {
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath();
+      ctx.arc(mapX(w.grotto.x), mapY(w.grotto.y), 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Exit gate
+    ctx.fillStyle = w.exitGate.open ? '#4ade80' : '#94a3b8';
+    ctx.beginPath();
+    ctx.arc(mapX(w.exitGate.x), mapY(w.exitGate.y), 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Guardian
+    if (w.guardian && w.guardian.aiState !== 'calmed') {
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath();
+      ctx.arc(mapX(w.guardian.x), mapY(w.guardian.y), 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Player
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.arc(mapX(sim.player.x), mapY(sim.player.y), 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
   private drawPlayer(sim: Simulation, save: SaveData): void {
     const p = sim.player;
     const ctx = this.ctx;
@@ -574,7 +898,7 @@ export class Renderer {
     ctx.translate(p.x, p.y);
     ctx.rotate(p.angle);
     const arcRange = (p.radius + 16) * p.stats.biteRangeMult;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.strokeStyle = p.chompTimer > 0 ? 'rgba(253, 224, 71, 0.55)' : 'rgba(255, 255, 255, 0.22)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(0, 0, arcRange, -0.7 * p.stats.biteArcMult, 0.7 * p.stats.biteArcMult);
@@ -591,10 +915,12 @@ export class Renderer {
         10,
         p.angle,
         this.time * 8,
+        'pip',
         sim.hasUpgrade('glowfin_buddy') ? 'seafoam' : 'azure',
         'stripes',
         'none',
-        false
+        false,
+        0
       );
     }
 
@@ -608,10 +934,12 @@ export class Renderer {
         p.radius,
         p.angle,
         p.animPhase,
+        p.fishId,
         save.equipped.palette,
         save.equipped.pattern,
         save.equipped.hat,
-        p.inKelp || p.stealthTimer > 0
+        p.inKelp || p.stealthTimer > 0,
+        p.chompTimer
       );
       ctx.restore();
     } else {
@@ -621,10 +949,12 @@ export class Renderer {
         p.radius,
         p.angle,
         p.animPhase,
+        p.fishId,
         save.equipped.palette,
         save.equipped.pattern,
         save.equipped.hat,
-        p.inKelp || p.stealthTimer > 0
+        p.inKelp || p.stealthTimer > 0,
+        p.chompTimer
       );
     }
 
@@ -646,7 +976,7 @@ export class Renderer {
 
     // Telegraph aim line for pike_lancer or ambush_tether
     if (ent.aiState === 'windup') {
-      ctx.strokeStyle = 'rgba(251, 113, 133, 0.75)';
+      ctx.strokeStyle = 'rgba(251, 113, 133, 0.78)';
       ctx.lineWidth = 4;
       ctx.setLineDash([10, 8]);
       ctx.beginPath();
@@ -658,8 +988,8 @@ export class Renderer {
 
     // Readability indicator (Color + Shape)
     if (canEat) {
-      ctx.strokeStyle = highContrast ? '#fde047' : 'rgba(134, 239, 172, 0.55)';
-      ctx.lineWidth = highContrast ? 2.5 : 1.5;
+      ctx.strokeStyle = highContrast ? '#fde047' : 'rgba(134, 239, 172, 0.6)';
+      ctx.lineWidth = highContrast ? 2.5 : 1.6;
       ctx.beginPath();
       ctx.arc(ent.x, ent.y, ent.radius + 4, 0, Math.PI * 2);
       ctx.stroke();
@@ -673,50 +1003,140 @@ export class Renderer {
       ctx.fill();
     }
 
-    // Body rendering
     ctx.translate(ent.x, ent.y);
     ctx.rotate(ent.angle);
 
-    const wag = Math.sin(ent.animPhase) * 0.2;
+    const wag = Math.sin(ent.animPhase) * 0.24;
+    const r = ent.radius;
+
     if (ent.shape === 'jelly') {
       ctx.rotate(-ent.angle);
-      ctx.fillStyle = ent.primaryColor;
-      ctx.globalAlpha = 0.82;
+      const jGrad = ctx.createRadialGradient(0, -8, 2, 0, -4, r);
+      jGrad.addColorStop(0, '#fdf4ff');
+      jGrad.addColorStop(1, ent.primaryColor);
+      ctx.fillStyle = jGrad;
+      ctx.globalAlpha = 0.85;
       ctx.beginPath();
-      ctx.arc(0, -4, ent.radius * 0.85, Math.PI, 0);
-      ctx.fill();
-      ctx.strokeStyle = ent.accentColor;
-      ctx.lineWidth = 2.5;
-      for (let i = -2; i <= 2; i++) {
-        ctx.beginPath();
-        ctx.moveTo(i * 6, -4);
-        ctx.quadraticCurveTo(i * 6 + Math.sin(this.time * 4 + i) * 6, 12, i * 6, 22);
-        ctx.stroke();
-      }
-    } else if (ent.shape === 'crab') {
-      ctx.fillStyle = ent.primaryColor;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, ent.radius * 0.9, ent.radius * 0.72, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = ent.accentColor;
-      ctx.beginPath();
-      ctx.arc(ent.radius * 0.75, -10, 8, 0, Math.PI * 2);
-      ctx.arc(ent.radius * 0.75, 10, 8, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // Tail
-      ctx.fillStyle = ent.accentColor;
-      ctx.beginPath();
-      ctx.moveTo(-ent.radius * 0.65, 0);
-      ctx.lineTo(-ent.radius * 1.25, -ent.radius * 0.55 + wag * 10);
-      ctx.lineTo(-ent.radius * 1.25, ent.radius * 0.55 + wag * 10);
+      ctx.arc(0, -4, r * 0.86, Math.PI, 0);
       ctx.closePath();
       ctx.fill();
 
-      // Main body
+      ctx.strokeStyle = ent.accentColor;
+      ctx.lineWidth = 2.4;
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * 6, -4);
+        ctx.quadraticCurveTo(i * 6 + Math.sin(this.time * 4 + i) * 7, 11, i * 6, 23);
+        ctx.stroke();
+      }
+    } else if (ent.shape === 'crab') {
+      // Animated crab legs
+      ctx.strokeStyle = ent.primaryColor;
+      ctx.lineWidth = 3;
+      for (let s = -1; s <= 1; s += 2) {
+        for (let i = -1; i <= 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * 7, s * r * 0.5);
+          ctx.lineTo(i * 11, s * r * 0.95 + Math.sin(ent.animPhase + i) * 3);
+          ctx.stroke();
+        }
+      }
       ctx.fillStyle = ent.primaryColor;
       ctx.beginPath();
-      ctx.ellipse(0, 0, ent.radius, ent.radius * 0.66, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, r * 0.88, r * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = ent.accentColor;
+      ctx.beginPath();
+      ctx.arc(r * 0.78, -11, 8, 0, Math.PI * 2);
+      ctx.arc(r * 0.78, 11, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = ent.eyeColor;
+      ctx.beginPath();
+      ctx.arc(r * 0.45, -7, 3, 0, Math.PI * 2);
+      ctx.arc(r * 0.45, 7, 3, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (ent.shape === 'eel') {
+      // Multi-segment undulating eel body
+      ctx.fillStyle = ent.primaryColor;
+      for (let seg = 4; seg >= 0; seg--) {
+        const sx = -seg * r * 0.45;
+        const sy = Math.sin(ent.animPhase - seg * 0.8) * 6;
+        const sr = r * (0.58 - seg * 0.08);
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = ent.eyeColor;
+      ctx.beginPath();
+      ctx.arc(r * 0.25, -r * 0.2, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (ent.shape === 'clam') {
+      ctx.rotate(-ent.angle);
+      const openAmt = 0.25 + 0.25 * Math.sin(this.time * 2.5 + ent.uid);
+      ctx.fillStyle = ent.primaryColor;
+      ctx.beginPath();
+      ctx.ellipse(0, 4, r * 0.9, r * 0.45, 0, 0, Math.PI);
+      ctx.fill();
+      ctx.save();
+      ctx.rotate(-openAmt);
+      ctx.beginPath();
+      ctx.ellipse(0, -2, r * 0.9, r * 0.45, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = '#fef9c3';
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (ent.shape === 'berry' || ent.shape === 'plankton') {
+      const bGrad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, 2, 0, 0, r);
+      bGrad.addColorStop(0, ent.accentColor);
+      bGrad.addColorStop(1, ent.primaryColor);
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+      ctx.fill();
+      if (ent.shape === 'plankton') {
+        ctx.strokeStyle = ent.accentColor;
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2 + wag;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r * 0.7, Math.sin(a) * r * 0.7);
+          ctx.lineTo(Math.cos(a) * r * 1.15, Math.sin(a) * r * 1.15);
+          ctx.stroke();
+        }
+      }
+    } else {
+      // Articulated fish/shrimp/pike/angler
+      const tailLen = ent.shape === 'pike' ? 1.45 : 1.25;
+      ctx.fillStyle = ent.accentColor;
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.65, 0);
+      ctx.lineTo(-r * tailLen, -r * 0.55 + wag * 10);
+      ctx.lineTo(-r * (tailLen - 0.2), 0);
+      ctx.lineTo(-r * tailLen, r * 0.55 + wag * 10);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dorsal fin for predators
+      if (ent.category === 'predator') {
+        ctx.fillStyle = ent.accentColor;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.25, -r * 0.52);
+        ctx.lineTo(-r * 0.55, -r * 0.92);
+        ctx.lineTo(r * 0.15, -r * 0.55);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const bodyGrad = ctx.createLinearGradient(0, -r * 0.65, 0, r * 0.65);
+      bodyGrad.addColorStop(0, ent.primaryColor);
+      bodyGrad.addColorStop(1, ent.accentColor);
+      ctx.fillStyle = bodyGrad;
+      ctx.beginPath();
+      const rx = ent.shape === 'pike' ? r * 1.22 : r;
+      const ry = ent.shape === 'pike' ? r * 0.45 : r * 0.66;
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.fill();
 
       // Angler lure
@@ -724,19 +1144,23 @@ export class Renderer {
         ctx.strokeStyle = '#c4b5fd';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(ent.radius * 0.5, -ent.radius * 0.4);
-        ctx.quadraticCurveTo(ent.radius * 1.1, -ent.radius * 0.9, ent.radius * 1.35, -2);
+        ctx.moveTo(r * 0.45, -r * 0.4);
+        ctx.quadraticCurveTo(r * 1.1, -r * 0.95, r * 1.38, -2);
         ctx.stroke();
         ctx.fillStyle = '#5eead4';
         ctx.beginPath();
-        ctx.arc(ent.radius * 1.35, -2, 6, 0, Math.PI * 2);
+        ctx.arc(r * 1.38, -2, 6, 0, Math.PI * 2);
         ctx.fill();
       }
 
       // Eye
       ctx.fillStyle = ent.eyeColor;
       ctx.beginPath();
-      ctx.arc(ent.radius * 0.45, -ent.radius * 0.2, Math.max(2.2, ent.radius * 0.16), 0, Math.PI * 2);
+      ctx.arc(r * 0.46, -r * 0.18, Math.max(2.4, r * 0.17), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(r * 0.5, -r * 0.22, Math.max(1, r * 0.06), 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -750,9 +1174,9 @@ export class Renderer {
     }
     if (ent.stunTimer > 0) {
       ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 14px sans-serif';
+      ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('✦ DAZED', ent.x, ent.y - ent.radius - 14);
+      ctx.fillText('DAZED', ent.x, ent.y - ent.radius - 14);
     }
   }
 
@@ -763,25 +1187,35 @@ export class Renderer {
     // Orbiting Harmony Pearls
     for (const pearl of g.pearls) {
       if (pearl.collected) continue;
+      const py = pearl.y + Math.sin(pearl.phase) * 5;
       ctx.save();
-      ctx.fillStyle = '#fef08a';
+      const glow = ctx.createRadialGradient(pearl.x, py, 2, pearl.x, py, 22);
+      glow.addColorStop(0, '#ffffff');
+      glow.addColorStop(0.5, '#fef08a');
+      glow.addColorStop(1, 'rgba(254, 240, 138, 0)');
+      ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(pearl.x, pearl.y + Math.sin(pearl.phase) * 5, 14, 0, Math.PI * 2);
+      ctx.arc(pearl.x, py, 22, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 3;
+
+      ctx.fillStyle = '#fef9c3';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(pearl.x, py, 12, 0, Math.PI * 2);
+      ctx.fill();
       ctx.stroke();
       ctx.restore();
     }
 
     if (g.aiState === 'windup') {
       ctx.save();
-      ctx.strokeStyle = 'rgba(251, 113, 133, 0.8)';
+      ctx.strokeStyle = 'rgba(251, 113, 133, 0.85)';
       ctx.lineWidth = 6;
       ctx.setLineDash([12, 10]);
       ctx.beginPath();
       ctx.moveTo(g.x, g.y);
-      ctx.lineTo(g.x + Math.cos(g.angle) * 420, g.y + Math.sin(g.angle) * 420);
+      ctx.lineTo(g.x + Math.cos(g.angle) * 440, g.y + Math.sin(g.angle) * 440);
       ctx.stroke();
       ctx.restore();
     }
@@ -789,34 +1223,65 @@ export class Renderer {
     ctx.save();
     ctx.translate(g.x, g.y);
     ctx.rotate(g.angle);
-    ctx.fillStyle = g.defId === 'king_pelagia' ? '#38bdf8' : '#fb923c';
-    ctx.beginPath();
+
     if (g.defId === 'king_pelagia') {
-      ctx.moveTo(g.radius * 1.1, 0);
-      ctx.lineTo(-g.radius * 0.4, -g.radius * 1.15);
-      ctx.lineTo(-g.radius * 0.9, 0);
-      ctx.lineTo(-g.radius * 0.4, g.radius * 1.15);
+      const wing = Math.sin(g.animPhase * 0.9) * 8;
+      // Whip tail
+      ctx.strokeStyle = '#7dd3fc';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-g.radius * 0.7, 0);
+      ctx.quadraticCurveTo(-g.radius * 1.4, wing, -g.radius * 1.85, -wing * 0.5);
+      ctx.stroke();
+
+      // Manta wings
+      const rayGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, g.radius * 1.2);
+      rayGrad.addColorStop(0, '#7dd3fc');
+      rayGrad.addColorStop(1, '#0284c7');
+      ctx.fillStyle = rayGrad;
+      ctx.beginPath();
+      ctx.moveTo(g.radius * 1.15, 0);
+      ctx.quadraticCurveTo(g.radius * 0.1, -g.radius * 1.35 - wing, -g.radius * 0.55, -g.radius * 1.15);
+      ctx.lineTo(-g.radius * 0.85, 0);
+      ctx.lineTo(-g.radius * 0.55, g.radius * 1.15);
+      ctx.quadraticCurveTo(g.radius * 0.1, g.radius * 1.35 + wing, g.radius * 1.15, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
     } else {
-      ctx.ellipse(0, 0, g.radius * 1.1, g.radius * 0.82, 0, 0, Math.PI * 2);
+      // Old Barnacle Maw
+      const mawGrad = ctx.createRadialGradient(8, 0, 8, 0, 0, g.radius * 1.1);
+      mawGrad.addColorStop(0, '#fdba74');
+      mawGrad.addColorStop(1, '#c2410c');
+      ctx.fillStyle = mawGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, g.radius * 1.12, g.radius * 0.84, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fef08a';
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
     }
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#fef08a';
-    ctx.lineWidth = 4;
-    ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(g.radius * 0.45, -14, 7, 0, Math.PI * 2);
     ctx.arc(g.radius * 0.45, 14, 7, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(g.radius * 0.49, -14, 3.2, 0, Math.PI * 2);
+    ctx.arc(g.radius * 0.49, 14, 3.2, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
 
     if (g.aiState === 'stunned') {
       ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 16px sans-serif';
+      ctx.font = 'bold 15px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('✦ STUNNED — COLLECT PEARLS! ✦', g.x, g.y - g.radius - 18);
+      ctx.fillText('STUNNED — COLLECT PEARLS!', g.x, g.y - g.radius - 18);
     }
   }
 
@@ -826,10 +1291,12 @@ export class Renderer {
     radius: number,
     angle: number,
     phase: number,
+    fishId: FishId,
     paletteId: string,
     pattern: PatternId,
     hat: HatId,
-    camouflaged: boolean
+    camouflaged: boolean,
+    chompTimer: number
   ): void {
     const pal = PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0];
     const ctx = this.ctx;
@@ -838,69 +1305,145 @@ export class Renderer {
     ctx.rotate(angle);
     if (camouflaged) ctx.globalAlpha = 0.55;
 
-    const wag = Math.sin(phase) * 0.25;
+    // Squash-stretch pop on chomp
+    if (chompTimer > 0) {
+      const pop = 1 + Math.sin((chompTimer / 0.22) * Math.PI) * 0.16;
+      ctx.scale(pop, 2 - pop);
+    }
 
-    // Tail fin
+    const wag = Math.sin(phase) * 0.25;
+    const rx = fishId === 'dart' ? radius * 1.24 : fishId === 'bramble' ? radius * 0.94 : radius;
+    const ry = fishId === 'dart' ? radius * 0.54 : fishId === 'bramble' ? radius * 0.84 : radius * 0.68;
+
+    // Tail fin (split fan)
     ctx.fillStyle = pal.fin;
     ctx.beginPath();
-    ctx.moveTo(-radius * 0.7, 0);
-    ctx.lineTo(-radius * 1.4, -radius * 0.65 + wag * 12);
-    ctx.lineTo(-radius * 1.4, radius * 0.65 + wag * 12);
+    ctx.moveTo(-rx * 0.68, 0);
+    ctx.lineTo(-rx * 1.42, -ry * 0.85 + wag * 12);
+    ctx.lineTo(-rx * 1.15, wag * 6);
+    ctx.lineTo(-rx * 1.42, ry * 0.85 + wag * 12);
     ctx.closePath();
     ctx.fill();
 
-    // Body
-    ctx.fillStyle = pal.body;
+    // Dorsal fin
+    ctx.fillStyle = pal.fin;
     ctx.beginPath();
-    ctx.ellipse(0, 0, radius, radius * 0.68, 0, 0, Math.PI * 2);
+    ctx.moveTo(-rx * 0.15, -ry * 0.88);
+    ctx.quadraticCurveTo(-rx * 0.45, -ry * 1.42, -rx * 0.6, -ry * 0.72);
+    ctx.closePath();
     ctx.fill();
 
-    // Pattern
+    // Main body gradient
+    const bGrad = ctx.createLinearGradient(0, -ry, 0, ry);
+    bGrad.addColorStop(0, pal.body);
+    bGrad.addColorStop(0.68, pal.body);
+    bGrad.addColorStop(1, pal.belly);
+    ctx.fillStyle = bGrad;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bramble puffer spines
+    if (fishId === 'bramble') {
+      ctx.strokeStyle = pal.fin;
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * rx * 0.92, Math.sin(a) * ry * 0.92);
+        ctx.lineTo(Math.cos(a) * rx * 1.14, Math.sin(a) * ry * 1.14);
+        ctx.stroke();
+      }
+    }
+
+    // Luma forehead lantern
+    if (fishId === 'luma') {
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(rx * 0.45, -ry * 0.72);
+      ctx.quadraticCurveTo(rx * 0.9, -ry * 1.25, rx * 1.15, -ry * 0.4);
+      ctx.stroke();
+      ctx.fillStyle = '#5eead4';
+      ctx.beginPath();
+      ctx.arc(rx * 1.15, -ry * 0.4, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Clipped Pattern
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+    ctx.clip();
     if (pattern === 'stripes') {
       ctx.fillStyle = pal.fin;
-      ctx.fillRect(-radius * 0.35, -radius * 0.5, radius * 0.18, radius);
-      ctx.fillRect(radius * 0.05, -radius * 0.55, radius * 0.18, radius * 1.1);
+      ctx.globalAlpha *= 0.55;
+      ctx.fillRect(-rx * 0.4, -ry, rx * 0.2, ry * 2);
+      ctx.fillRect(rx * 0.04, -ry, rx * 0.2, ry * 2);
     } else if (pattern === 'spots') {
       ctx.fillStyle = pal.belly;
+      ctx.globalAlpha *= 0.7;
       ctx.beginPath();
-      ctx.arc(-radius * 0.25, -radius * 0.18, radius * 0.14, 0, Math.PI * 2);
-      ctx.arc(radius * 0.1, radius * 0.16, radius * 0.14, 0, Math.PI * 2);
+      ctx.arc(-rx * 0.25, -ry * 0.24, ry * 0.2, 0, Math.PI * 2);
+      ctx.arc(rx * 0.08, ry * 0.2, ry * 0.2, 0, Math.PI * 2);
       ctx.fill();
     } else if (pattern === 'iridescent') {
       ctx.strokeStyle = '#e0f2fe';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
     }
+    ctx.restore();
 
-    // Cute Eye
+    // Pectoral fin flutter
+    ctx.fillStyle = pal.fin;
+    ctx.beginPath();
+    ctx.ellipse(-rx * 0.05, ry * 0.48, rx * 0.24, ry * 0.16, 0.4 + wag * 0.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rosy cheek + Eye
+    ctx.fillStyle = 'rgba(251, 113, 133, 0.35)';
+    ctx.beginPath();
+    ctx.arc(rx * 0.38, ry * 0.22, Math.max(2.5, radius * 0.15), 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = '#0f172a';
     ctx.beginPath();
-    ctx.arc(radius * 0.48, -radius * 0.18, Math.max(3, radius * 0.18), 0, Math.PI * 2);
+    ctx.arc(rx * 0.48, -ry * 0.22, Math.max(3.2, radius * 0.19), 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.arc(radius * 0.52, -radius * 0.22, Math.max(1.2, radius * 0.07), 0, Math.PI * 2);
+    ctx.arc(rx * 0.53, -ry * 0.27, Math.max(1.3, radius * 0.08), 0, Math.PI * 2);
     ctx.fill();
 
     // Hats
     if (hat === 'sailor_cap') {
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(-radius * 0.2, -radius * 0.92, radius * 0.6, radius * 0.32);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(-rx * 0.18, -ry * 1.15, rx * 0.62, ry * 0.42, 4);
+      ctx.fill();
+      ctx.stroke();
     } else if (hat === 'kelp_crown') {
       ctx.fillStyle = '#4ade80';
       ctx.beginPath();
-      ctx.arc(0, -radius * 0.68, radius * 0.35, Math.PI, 0);
+      ctx.moveTo(-rx * 0.22, -ry * 0.78);
+      ctx.lineTo(-rx * 0.1, -ry * 1.28);
+      ctx.lineTo(rx * 0.08, -ry * 0.9);
+      ctx.lineTo(rx * 0.24, -ry * 1.28);
+      ctx.lineTo(rx * 0.36, -ry * 0.78);
+      ctx.closePath();
       ctx.fill();
     } else if (hat === 'pearl_tiara') {
       ctx.fillStyle = '#fde047';
       ctx.beginPath();
-      ctx.arc(radius * 0.1, -radius * 0.72, radius * 0.24, 0, Math.PI * 2);
+      ctx.arc(rx * 0.12, -ry * 0.96, radius * 0.22, 0, Math.PI * 2);
       ctx.fill();
     } else if (hat === 'bubble_dome') {
       ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(0, 0, radius * 1.15, 0, Math.PI * 2);
+      ctx.arc(0, 0, radius * 1.25, 0, Math.PI * 2);
       ctx.stroke();
     }
 
@@ -912,12 +1455,24 @@ export class Renderer {
     const sway = Math.sin(this.time * 1.8 + offset) * 16;
     ctx.save();
     ctx.strokeStyle = color;
-    ctx.lineWidth = 7;
+    ctx.lineWidth = 5;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(x, baseY);
-    ctx.quadraticCurveTo(x + sway * 0.6, baseY - height * 0.5, x + sway, baseY - height);
+    ctx.quadraticCurveTo(x + sway * 0.55, baseY - height * 0.5, x + sway, baseY - height);
     ctx.stroke();
+
+    // Alternating kelp blades
+    ctx.fillStyle = color;
+    for (let i = 1; i <= 3; i++) {
+      const t = i * 0.25;
+      const bx = x + sway * t;
+      const by = baseY - height * t;
+      const side = i % 2 === 0 ? 1 : -1;
+      ctx.beginPath();
+      ctx.ellipse(bx + side * 8, by, 9, 4.2, side * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.restore();
   }
 }

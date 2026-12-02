@@ -1,4 +1,5 @@
 import { HudView } from './HudView';
+import { iconSvg } from './Icons';
 import { ReefView, type ExpeditionLaunchConfig } from './ReefView';
 import { ResultsView } from './ResultsView';
 import { SettingsView } from './SettingsView';
@@ -66,21 +67,21 @@ export class UIManager {
     this.setTouchControlsVisible(false);
     this.overlayRoot.innerHTML = `
       <div class="panel title-card">
-        <div style="font-size:2.6rem;margin-bottom:6px">🐠</div>
+        <div style="margin-bottom:8px">${iconSvg('emblem', 68)}</div>
         <h1 class="title-logo">FIN'N FEAST</h1>
         <p class="title-sub">
           A cozy, bite-sized ocean roguelike. Swim through living reefs, feast on smaller creatures,
           outsmart playful predators, and grow your home cove.
         </p>
         <div class="stack-v" style="align-items:center">
-          <button class="btn btn-primary btn-lg" id="title-play-btn" style="width:230px">
+          <button class="btn btn-primary btn-lg" id="title-play-btn" style="width:240px">
             ${tutorialDone ? 'Enter Lantern Cove' : 'Start Adventure'}
           </button>
-          <button class="btn btn-secondary" id="title-tut-btn" style="width:230px">
+          <button class="btn btn-secondary" id="title-tut-btn" style="width:240px">
             ${tutorialDone ? 'Replay Short Tutorial' : 'Play Short Tutorial'}
           </button>
-          <button class="btn btn-secondary" id="title-set-btn" style="width:230px">
-            ⚙️ Settings & Guide
+          <button class="btn btn-secondary row-inline" id="title-set-btn" style="width:240px;justify-content:center">
+            ${iconSvg('settings', 16)} Settings & Guide
           </button>
         </div>
       </div>
@@ -100,9 +101,9 @@ export class UIManager {
           Take a breath in the calm water.
         </p>
         <div class="stack-v" style="align-items:center">
-          <button class="btn btn-primary btn-lg" id="pause-resume-btn" style="width:210px">Resume</button>
-          <button class="btn btn-secondary" id="pause-set-btn" style="width:210px">⚙️ Settings & Guide</button>
-          <button class="btn btn-danger" id="pause-quit-btn" style="width:210px">Return to Home Reef</button>
+          <button class="btn btn-primary btn-lg" id="pause-resume-btn" style="width:220px">Resume</button>
+          <button class="btn btn-secondary row-inline" id="pause-set-btn" style="width:220px;justify-content:center">${iconSvg('settings', 16)} Settings & Guide</button>
+          <button class="btn btn-danger" id="pause-quit-btn" style="width:220px">Return to Home Reef</button>
         </div>
       </div>
     `;

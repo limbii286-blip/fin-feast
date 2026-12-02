@@ -67,6 +67,9 @@ export function createInitialPlayer(
     dashActiveTimer: 0,
     invulnTimer: 0,
     animPhase: 0,
+    chompTimer: 0,
+    comboCount: 0,
+    comboTimer: 0,
     dietSpecies: [],
     feastTimer: 0,
     starveTimer: 0,
@@ -168,6 +171,7 @@ export class Simulation {
   private pearlHeartCounter = 0;
   private spawnTimer = 2.0;
   private trailTimer = 0;
+  private zoneClearedTriggered = false;
   private modifierSpeedMult: number;
   private modifierShellMult: number;
 
@@ -242,6 +246,11 @@ export class Simulation {
     if (p.sugarRushTimer > 0) p.sugarRushTimer = Math.max(0, p.sugarRushTimer - dt);
     if (p.stealthTimer > 0) p.stealthTimer = Math.max(0, p.stealthTimer - dt);
     if (p.feastTimer > 0) p.feastTimer = Math.max(0, p.feastTimer - dt);
+    if (p.chompTimer > 0) p.chompTimer = Math.max(0, p.chompTimer - dt);
+    if (p.comboTimer > 0) {
+      p.comboTimer = Math.max(0, p.comboTimer - dt);
+      if (p.comboTimer === 0) p.comboCount = 0;
+    }
 
     if (this.hasUpgrade('mut_tide_glutton')) {
       p.starveTimer += dt;
@@ -353,7 +362,7 @@ export class Simulation {
     if (this.world.isTutorial && this.tutorialStep === 'move') {
       this.tutorialMovedDist += dist(prevX, prevY, p.x, p.y);
       if (this.tutorialMovedDist >= 180) {
-        this.tutorialStep = 'eat';
+        this.tutorialStep = this.tutorialEaten >= 4 ? 'dash' : 'eat';
       }
     }
 
@@ -830,12 +839,25 @@ export class Simulation {
       }
     }
 
-    // Growth & Size Tier
+    // Growth & Size Tier + Feast Combo Streak
+    p.chompTimer = 0.22;
+    p.comboCount = p.comboTimer > 0 ? Math.min(5, p.comboCount + 1) : 1;
+    p.comboTimer = 3.2;
+    const comboBonus = p.comboCount >= 2 ? 1 + (p.comboCount - 1) * 0.1 : 1.0;
+    if (p.comboCount >= 3) {
+      this.spawnFloatingText(p.x, p.y - 44, `Combo x${p.comboCount}!`, '#7dd3fc');
+    }
+
     const feastBonus = p.feastTimer > 0 ? 1.35 : 1.0;
-    const gain = ent.growthValue * p.stats.growthMult * feastBonus;
+    const gain = ent.growthValue * p.stats.growthMult * feastBonus * comboBonus;
     p.growth += gain;
     this.zoneGrowth += gain;
     p.starveTimer = 0;
+
+    if (ent.isMorsel && this.world.guardian && this.world.guardian.aiState !== 'calmed') {
+      this.world.guardian.harmony = Math.min(100, this.world.guardian.harmony + 10);
+      this.spawnFloatingText(ent.x, ent.y - 20, 'Harmony +10%!', '#fef08a');
+    }
 
     if (p.growth >= p.growthToNext) {
       p.growth -= p.growthToNext;
@@ -897,9 +919,9 @@ export class Simulation {
 
     this.zonePreyEaten++;
     this.totalPreyInRun++;
-    if (this.world.isTutorial && this.tutorialStep === 'eat') {
+    if (this.world.isTutorial && (this.tutorialStep === 'eat' || this.tutorialStep === 'move')) {
       this.tutorialEaten++;
-      if (this.tutorialEaten >= 4) {
+      if (this.tutorialStep === 'eat' && this.tutorialEaten >= 4) {
         this.tutorialStep = 'dash';
       }
     }
@@ -951,10 +973,34 @@ export class Simulation {
 
   private updateGuardian(dt: number): void {
     const g = this.world.guardian;
-    if (!g || g.aiState === 'calmed') return;
+    if (!g) return;
+    if (g.aiState === 'calmed') {
+      if (this.world.isBossZone && !this.zoneClearedTriggered) {
+        g.calmedTimer += dt;
+        if (g.calmedTimer >= 1.5) {
+          this.zoneClearedTriggered = true;
+          this.callbacks.onZoneCleared();
+        }
+      }
+      return;
+    }
 
     g.animPhase += dt * 4;
     const p = this.player;
+
+    // Respawn Harmony Pearls so player can never get soft-locked below 100%
+    const activePearls = g.pearls.filter((pr) => !pr.collected).length;
+    if (activePearls < 3) {
+      g.pearlRespawnTimer -= dt;
+      if (g.pearlRespawnTimer <= 0) {
+        g.pearlRespawnTimer = 6.5;
+        const collectedPearl = g.pearls.find((pr) => pr.collected);
+        if (collectedPearl) {
+          collectedPearl.collected = false;
+          this.spawnRing(collectedPearl.x, collectedPearl.y, 40, '#fef08a');
+        }
+      }
+    }
 
     // Collect orbiting Guardian Pearls
     for (const pearl of g.pearls) {
@@ -1146,7 +1192,7 @@ export class Simulation {
     this.zoneShellsEarned += amount;
     this.totalShellsInRun += amount;
     this.callbacks.onShell(amount);
-    this.spawnFloatingText(x, y - 10, `+${amount} 🐚`, '#fef08a');
+    this.spawnFloatingText(x, y - 10, `+${amount} Shells`, '#fef08a');
 
     if (this.hasUpgrade('pearl_harvester')) {
       this.pearlHeartCounter += amount;
@@ -1210,7 +1256,8 @@ export class Simulation {
       }
     }
 
-    if (gate.open && dist(this.player.x, this.player.y, gate.x, gate.y) <= gate.radius + this.player.radius * 0.6) {
+    if (gate.open && !this.zoneClearedTriggered && dist(this.player.x, this.player.y, gate.x, gate.y) <= gate.radius + this.player.radius * 0.6) {
+      this.zoneClearedTriggered = true;
       if (this.world.objective?.kind === 'no_damage' && !this.world.objective.failed && !this.world.objective.completed) {
         this.world.objective.completed = true;
         this.objectivesCompleted++;
@@ -1224,20 +1271,25 @@ export class Simulation {
   private maintainPreyPopulation(dt: number): void {
     this.spawnTimer -= dt;
     if (this.spawnTimer > 0) return;
-    this.spawnTimer = 2.6;
+    this.spawnTimer = 2.4;
 
     const preyCount = this.world.entities.filter((e) => e.category === 'prey').length;
-    if (preyCount < 14) {
+    const minPrey = this.world.isTutorial ? 6 : 14;
+    if (preyCount < minPrey) {
       const ediblePool = Object.values(CREATURES).filter(
         (c) =>
           c.category === 'prey' &&
           c.regions.includes(this.world.regionId) &&
           c.sizeTier <= this.getEffectiveBiteTier() + 0.1
       );
-      const chosen = ediblePool.length > 0 ? this.rng.pick(ediblePool) : CREATURES.plankton_puff;
+      const chosen = this.world.isTutorial
+        ? (this.rng.chance(0.5) ? CREATURES.plankton_puff : CREATURES.puffberry)
+        : ediblePool.length > 0
+          ? this.rng.pick(ediblePool)
+          : CREATURES.plankton_puff;
       const x = this.rng.range(160, this.world.width - 160);
       const y = this.rng.range(120, this.world.height - 120);
-      if (dist(x, y, this.player.x, this.player.y) > 260) {
+      if (dist(x, y, this.player.x, this.player.y) > 220) {
         this.world.entities.push(spawnCreatureEntity(chosen.id, x, y, this.rng));
       }
     }

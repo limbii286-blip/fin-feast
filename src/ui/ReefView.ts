@@ -13,6 +13,7 @@ import {
 import { ALL_REGION_IDS, REGIONS } from '../data/regions';
 import type { DifficultyId, FishId, HatId, PatternId, RunMode, SaveData, TrailId } from '../types/game';
 import { getDailySeed, getWeeklySeed } from '../utils/prng';
+import { iconSvg } from './Icons';
 
 export interface ExpeditionLaunchConfig {
   mode: RunMode;
@@ -50,17 +51,17 @@ export class ReefView {
             </div>
           </div>
           <div class="row">
-            <span class="hud-pill" style="padding:6px 12px;font-weight:800;color:#fef08a">🐚 ${save.shells} Shells</span>
-            <button class="btn btn-secondary" id="reef-tut-btn">Tutorial</button>
-            <button class="btn btn-secondary" id="reef-set-btn">⚙️ Settings</button>
+            <span class="hud-pill row-inline" style="padding:6px 12px;font-weight:800;color:#fef08a">${iconSvg('shell', 16)} ${save.shells} Shells</span>
+            <button class="btn btn-secondary row-inline" id="reef-tut-btn">${iconSvg('tutorial', 15)} Tutorial</button>
+            <button class="btn btn-secondary row-inline" id="reef-set-btn">${iconSvg('settings', 15)} Settings</button>
           </div>
         </div>
 
         <div class="tabs">
-          <button class="tab-btn ${this.activeTab === 'expedition' ? 'active' : ''}" data-tab="expedition">🌊 Expedition</button>
-          <button class="tab-btn ${this.activeTab === 'fish' ? 'active' : ''}" data-tab="fish">🐠 Fish & Style</button>
-          <button class="tab-btn ${this.activeTab === 'reef' ? 'active' : ''}" data-tab="reef">🪸 Reef Upgrades</button>
-          <button class="tab-btn ${this.activeTab === 'journal' ? 'active' : ''}" data-tab="journal">📖 Sea Journal & Badges</button>
+          <button class="tab-btn row-inline ${this.activeTab === 'expedition' ? 'active' : ''}" data-tab="expedition">${iconSvg('wave', 15)} Expedition</button>
+          <button class="tab-btn row-inline ${this.activeTab === 'fish' ? 'active' : ''}" data-tab="fish">${iconSvg('fish', 15)} Fish & Style</button>
+          <button class="tab-btn row-inline ${this.activeTab === 'reef' ? 'active' : ''}" data-tab="reef">${iconSvg('reef', 15)} Reef Upgrades</button>
+          <button class="tab-btn row-inline ${this.activeTab === 'journal' ? 'active' : ''}" data-tab="journal">${iconSvg('journal', 15)} Sea Journal & Badges</button>
         </div>
 
         ${tabHtml}
@@ -136,13 +137,13 @@ export class ReefView {
             ${
               hasShrine
                 ? `<div style="margin-top:8px">
-                    <strong style="font-size:0.88rem">🏮 Lantern Shrine Blessing:</strong>
+                    <strong style="font-size:0.88rem" class="row-inline">${iconSvg('reef_shrine', 15)} Lantern Shrine Blessing:</strong>
                     <div class="row" style="margin-top:6px">
                       ${STARTING_BLESSINGS.slice(0, 2)
                         .map(
                           (b) => `
-                        <button class="btn ${this.selectedBlessing === b.id ? 'btn-primary' : 'btn-secondary'}" data-bless="${b.id}" style="font-size:0.8rem;padding:6px 10px">
-                          ${b.icon} ${b.name}
+                        <button class="btn row-inline ${this.selectedBlessing === b.id ? 'btn-primary' : 'btn-secondary'}" data-bless="${b.id}" style="font-size:0.8rem;padding:6px 10px">
+                          ${iconSvg(b.icon, 14)} ${b.name}
                         </button>
                       `
                         )
@@ -155,7 +156,7 @@ export class ReefView {
         </div>
 
         <div class="row" style="justify-content:center;margin-top:18px">
-          <button class="btn btn-primary btn-lg" id="launch-run-btn">🌊 Set Sail!</button>
+          <button class="btn btn-primary btn-lg row-inline" id="launch-run-btn">${iconSvg('wave', 18)} Set Sail!</button>
         </div>
       `;
     }
@@ -172,9 +173,9 @@ export class ReefView {
               <div class="card ${equipped ? 'selected' : ''}">
                 <div class="row" style="justify-content:space-between">
                   <strong>${f.name} — ${f.title}</strong>
-                  <span style="font-size:0.82rem;color:#fca5a5">${'❤️'.repeat(f.maxHearts)}</span>
+                  <span class="row-inline" style="gap:2px">${Array.from({ length: f.maxHearts }, () => iconSvg('heart', 14)).join('')}</span>
                 </div>
-                <div style="font-size:0.83rem;color:#86efac">✦ ${f.strength}</div>
+                <div style="font-size:0.83rem;color:#86efac" class="row-inline">${iconSvg('sparkles', 13)} ${f.strength}</div>
                 <div style="font-size:0.8rem;color:var(--text-muted)">• ${f.weakness}</div>
                 <div style="margin-top:auto">
                   ${
@@ -182,7 +183,7 @@ export class ReefView {
                       ? `<button class="btn ${equipped ? 'btn-primary' : 'btn-secondary'}" data-equip-fish="${fid}">${
                           equipped ? 'Equipped' : 'Select'
                         }</button>`
-                      : `<button class="btn btn-gold" data-buy-fish="${fid}" ${save.shells < f.cost ? 'disabled' : ''}>Unlock (${f.cost} 🐚)</button>`
+                      : `<button class="btn btn-gold row-inline" data-buy-fish="${fid}" ${save.shells < f.cost ? 'disabled' : ''}>Unlock (${f.cost} ${iconSvg('shell', 14)})</button>`
                   }
                 </div>
               </div>
@@ -198,9 +199,9 @@ export class ReefView {
               ${PALETTES.map((p) => {
                 const unl = save.unlockedPalettes.includes(p.id);
                 const eq = save.equipped.palette === p.id;
-                return `<button class="btn ${eq ? 'btn-primary' : 'btn-secondary'}" data-pal="${p.id}" style="padding:6px 10px;font-size:0.8rem">
+                return `<button class="btn row-inline ${eq ? 'btn-primary' : 'btn-secondary'}" data-pal="${p.id}" style="padding:6px 10px;font-size:0.8rem">
                   <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.body}"></span>
-                  ${p.name}${unl ? '' : ` (${p.cost} 🐚)`}
+                  ${p.name}${unl ? '' : ` (${p.cost} ${iconSvg('shell', 12)})`}
                 </button>`;
               }).join('')}
             </div>
@@ -208,8 +209,8 @@ export class ReefView {
               ${PATTERNS.map((pt) => {
                 const unl = save.unlockedPatterns.includes(pt.id);
                 const eq = save.equipped.pattern === pt.id;
-                return `<button class="btn ${eq ? 'btn-primary' : 'btn-secondary'}" data-pat="${pt.id}" style="padding:6px 10px;font-size:0.8rem">
-                  ${pt.name}${unl ? '' : ` (${pt.cost} 🐚)`}
+                return `<button class="btn row-inline ${eq ? 'btn-primary' : 'btn-secondary'}" data-pat="${pt.id}" style="padding:6px 10px;font-size:0.8rem">
+                  ${pt.name}${unl ? '' : ` (${pt.cost} ${iconSvg('shell', 12)})`}
                 </button>`;
               }).join('')}
             </div>
@@ -221,8 +222,8 @@ export class ReefView {
               ${HATS.map((h) => {
                 const unl = save.unlockedHats.includes(h.id);
                 const eq = save.equipped.hat === h.id;
-                return `<button class="btn ${eq ? 'btn-primary' : 'btn-secondary'}" data-hat="${h.id}" style="padding:6px 10px;font-size:0.8rem">
-                  ${h.name}${unl ? '' : ` (${h.cost} 🐚)`}
+                return `<button class="btn row-inline ${eq ? 'btn-primary' : 'btn-secondary'}" data-hat="${h.id}" style="padding:6px 10px;font-size:0.8rem">
+                  ${h.name}${unl ? '' : ` (${h.cost} ${iconSvg('shell', 12)})`}
                 </button>`;
               }).join('')}
             </div>
@@ -230,8 +231,8 @@ export class ReefView {
               ${TRAILS.map((tr) => {
                 const unl = save.unlockedTrails.includes(tr.id);
                 const eq = save.equipped.trail === tr.id;
-                return `<button class="btn ${eq ? 'btn-primary' : 'btn-secondary'}" data-trail="${tr.id}" style="padding:6px 10px;font-size:0.8rem">
-                  ${tr.name}${unl ? '' : ` (${tr.cost} 🐚)`}
+                return `<button class="btn row-inline ${eq ? 'btn-primary' : 'btn-secondary'}" data-trail="${tr.id}" style="padding:6px 10px;font-size:0.8rem">
+                  ${tr.name}${unl ? '' : ` (${tr.cost} ${iconSvg('shell', 12)})`}
                 </button>`;
               }).join('')}
             </div>
@@ -251,14 +252,14 @@ export class ReefView {
             return `
               <div class="card ${owned ? 'selected' : ''}">
                 <div class="row" style="justify-content:space-between">
-                  <strong>${ru.icon} ${ru.name}</strong>
-                  ${owned ? '<span class="badge badge-common">Built</span>' : `<span style="color:#fef08a;font-weight:700">${ru.cost} 🐚</span>`}
+                  <strong class="row-inline">${iconSvg(ru.icon, 18)} ${ru.name}</strong>
+                  ${owned ? '<span class="badge badge-common">Built</span>' : `<span class="row-inline" style="color:#fef08a;font-weight:700">${ru.cost} ${iconSvg('shell', 14)}</span>`}
                 </div>
                 <p style="font-size:0.85rem;color:var(--text-muted)">${ru.description}</p>
                 ${
                   owned
                     ? ''
-                    : `<button class="btn btn-gold" data-buy-reef="${ru.id}" ${save.shells < ru.cost ? 'disabled' : ''}>Build (${ru.cost} 🐚)</button>`
+                    : `<button class="btn btn-gold row-inline" data-buy-reef="${ru.id}" ${save.shells < ru.cost ? 'disabled' : ''}>Build (${ru.cost} ${iconSvg('shell', 14)})</button>`
                 }
               </div>
             `;
@@ -306,7 +307,7 @@ export class ReefView {
               const got = save.achievements.includes(a.id);
               return `
                 <div class="card ${got ? 'selected' : ''}" style="padding:10px;opacity:${got ? 1 : 0.55}">
-                  <strong>${a.icon} ${a.name}</strong>
+                  <strong class="row-inline">${iconSvg(a.icon, 16)} ${a.name}</strong>
                   <span style="font-size:0.78rem;color:var(--text-muted)">${a.description}</span>
                 </div>
               `;
