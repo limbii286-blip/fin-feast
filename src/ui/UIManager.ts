@@ -67,7 +67,7 @@ export class UIManager {
     this.overlayRoot.innerHTML = `
       <div class="panel title-card">
         <div style="font-size:2.6rem;margin-bottom:6px">🐠</div>
-        <h1 class="title-logo">TIDELET</h1>
+        <h1 class="title-logo">FIN'N FEAST</h1>
         <p class="title-sub">
           A cozy, bite-sized ocean roguelike. Swim through living reefs, feast on smaller creatures,
           outsmart playful predators, and grow your home cove.

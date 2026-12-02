@@ -1,6 +1,7 @@
 import type { KeyBindings, SaveData, SettingsData } from '../types/game';
 
-export const SAVE_STORAGE_KEY = 'tidelet_save_v1';
+export const SAVE_STORAGE_KEY = 'finn_feast_save_v1';
+const LEGACY_SAVE_STORAGE_KEY = 'tidelet_save_v1';
 
 export const DEFAULT_KEYBINDINGS: KeyBindings = {
   up: 'KeyW',
@@ -81,7 +82,9 @@ export class SaveManager {
 
   load(): SaveData {
     try {
-      const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+      const raw =
+        localStorage.getItem(SAVE_STORAGE_KEY) ??
+        localStorage.getItem(LEGACY_SAVE_STORAGE_KEY);
       if (!raw) return createDefaultSave();
       const parsed = JSON.parse(raw) as Partial<SaveData>;
       const def = createDefaultSave();
