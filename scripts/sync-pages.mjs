@@ -25,17 +25,17 @@ mkdirSync(rootAssets, { recursive: true });
 cpSync(distAssets, rootAssets, { recursive: true });
 
 const html = `<!doctype html>
-<html lang="en">
+<html lang="tr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Fin'n Feast — Ocean Adventure</title>
+    <title>Fin'n Feast — Okyanus Macerası</title>
     <link rel="stylesheet" href="./assets/fin-n-feast.css?v=${hash}" />
     <script defer src="./assets/fin-n-feast.js?v=${hash}"></script>
   </head>
   <body>
     <div id="app">
-      <canvas id="game-canvas" aria-label="Fin'n Feast ocean canvas"></canvas>
+      <canvas id="game-canvas" aria-label="Fin'n Feast okyanus tuvali"></canvas>
       <div id="hud-root"></div>
       <div id="touch-controls" aria-hidden="true"></div>
       <div id="overlay-root"></div>

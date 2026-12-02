@@ -402,7 +402,7 @@ export class Simulation {
         if (kp.healing && !kp.used && p.hearts < p.maxHearts) {
           kp.used = true;
           p.hearts = Math.min(p.maxHearts, p.hearts + 1);
-          this.spawnFloatingText(p.x, p.y - 24, '+1 Heart!', '#86efac');
+          this.spawnFloatingText(p.x, p.y - 24, '+1 Kalp!', '#86efac');
           this.spawnRing(kp.x, kp.y, kp.radius, '#4ade80');
           this.callbacks.onObjectiveComplete('heal', 0);
         }
@@ -414,7 +414,7 @@ export class Simulation {
     }
     p.inKelp = inKelp;
     if (inKelp) {
-      this.callbacks.onHint('kelp', 'Kelp fronds hide you from searching predators!');
+      this.callbacks.onHint('kelp', 'Yosun yaprakları seni arayan avcılardan gizler!');
     }
 
     // Apply current forces
@@ -443,7 +443,7 @@ export class Simulation {
         collected: false,
         bobPhase: 0
       });
-      this.spawnFloatingText(this.player.x, this.player.y - 30, 'Pip dropped a Heal Bubble!', '#86efac');
+      this.spawnFloatingText(this.player.x, this.player.y - 30, 'Pip İyileşme Baloncuğu bıraktı!', '#86efac');
     }
   }
 
@@ -457,17 +457,17 @@ export class Simulation {
         this.callbacks.onUpgradeOrb?.();
         if (orb.kind === 'current_surge') {
           p.currentSurgeTimer = 6.0;
-          this.spawnFloatingText(orb.x, orb.y, 'Current Surge!', '#38bdf8');
+          this.spawnFloatingText(orb.x, orb.y, 'Akıntı Dalgası!', '#38bdf8');
         } else if (orb.kind === 'bubble_shield') {
           p.bubbleShieldTimer = 12.0;
-          this.spawnFloatingText(orb.x, orb.y, 'Bubble Shield!', '#a5f3fc');
+          this.spawnFloatingText(orb.x, orb.y, 'Baloncuk Kalkanı!', '#a5f3fc');
         } else if (orb.kind === 'pearl_magnet') {
           p.pearlMagnetTimer = 10.0;
-          this.spawnFloatingText(orb.x, orb.y, 'Pearl Magnet!', '#fde047');
+          this.spawnFloatingText(orb.x, orb.y, 'İnci Mıknatısı!', '#fde047');
         } else if (orb.kind === 'healing_kelp') {
           if (p.hearts < p.maxHearts) {
             p.hearts += 1;
-            this.spawnFloatingText(orb.x, orb.y, '+1 Heart!', '#86efac');
+            this.spawnFloatingText(orb.x, orb.y, '+1 Kalp!', '#86efac');
           } else {
             this.addShells(5, orb.x, orb.y);
           }
@@ -483,7 +483,7 @@ export class Simulation {
     if (dist(this.player.x, this.player.y, g.x, g.y) <= g.radius + this.player.radius) {
       g.discovered = true;
       this.addShells(g.shellsGranted, g.x, g.y);
-      this.spawnFloatingText(g.x, g.y - 24, `Secret Grotto! +${g.shellsGranted} Shells`, '#fde047');
+      this.spawnFloatingText(g.x, g.y - 24, `Gizli Mağara! +${g.shellsGranted} Kabuk`, '#fde047');
       this.spawnRing(g.x, g.y, g.radius * 1.5, '#fde047');
       this.callbacks.onObjectiveComplete('grotto_discovered', 0);
 
@@ -506,7 +506,7 @@ export class Simulation {
       this.spawnFloatingText(
         esc.x,
         esc.y - 20,
-        esc.kind === 'hatchling' ? 'Following you!' : 'Parcel picked up!',
+        esc.kind === 'hatchling' ? 'Seni takip ediyor!' : 'Paket alındı!',
         '#a5f3fc'
       );
     }
@@ -655,7 +655,7 @@ export class Simulation {
             ent.aiState = 'alert';
             ent.stateTimer = 0.55;
             this.callbacks.onTelegraph();
-            this.callbacks.onHint('telegraph', 'Watch for "!" warnings and aim lines before predators lunge!');
+            this.callbacks.onHint('telegraph', 'Avcılar atılmadan önce "!" uyarılarına ve nişan çizgilerine dikkat et!');
           }
         } else if (ent.aiState === 'alert') {
           ent.vx *= 0.85;
@@ -821,7 +821,7 @@ export class Simulation {
         new Set(p.dietSpecies).size === 3
       ) {
         p.feastTimer = 8.0;
-        this.spawnFloatingText(p.x, p.y - 28, 'Feast Surge!', '#fbbf24');
+        this.spawnFloatingText(p.x, p.y - 28, 'Şölen Coşkusu!', '#fbbf24');
         p.dietSpecies = [];
       }
     }
@@ -845,7 +845,7 @@ export class Simulation {
     p.comboTimer = 3.2;
     const comboBonus = p.comboCount >= 2 ? 1 + (p.comboCount - 1) * 0.1 : 1.0;
     if (p.comboCount >= 3) {
-      this.spawnFloatingText(p.x, p.y - 44, `Combo x${p.comboCount}!`, '#7dd3fc');
+      this.spawnFloatingText(p.x, p.y - 44, `Kombo x${p.comboCount}!`, '#7dd3fc');
     }
 
     const feastBonus = p.feastTimer > 0 ? 1.35 : 1.0;
@@ -856,7 +856,7 @@ export class Simulation {
 
     if (ent.isMorsel && this.world.guardian && this.world.guardian.aiState !== 'calmed') {
       this.world.guardian.harmony = Math.min(100, this.world.guardian.harmony + 10);
-      this.spawnFloatingText(ent.x, ent.y - 20, 'Harmony +10%!', '#fef08a');
+      this.spawnFloatingText(ent.x, ent.y - 20, 'Uyum +%10!', '#fef08a');
     }
 
     if (p.growth >= p.growthToNext) {
@@ -865,7 +865,7 @@ export class Simulation {
       p.growthToNext = Math.round(p.growthToNext * 1.28);
       p.radius = Math.min(38, 22 + (p.sizeTier - 1) * 7.5);
       this.spawnRing(p.x, p.y, p.radius * 2.2, '#fde047');
-      this.spawnFloatingText(p.x, p.y - 32, `Size Up! Tier ${p.sizeTier.toFixed(1)}`, '#fde047');
+      this.spawnFloatingText(p.x, p.y - 32, `Boyut Arttı! Kademe ${p.sizeTier.toFixed(1)}`, '#fde047');
     }
 
     // Upgrade hooks on eat
@@ -878,11 +878,11 @@ export class Simulation {
       if (p.shellShieldKills >= 16) {
         p.shellShieldReady = true;
         p.shellShieldKills = 0;
-        this.spawnFloatingText(p.x, p.y - 24, 'Nautilus Shell Ready!', '#bae6fd');
+        this.spawnFloatingText(p.x, p.y - 24, 'Nautilus Kabuğu Hazır!', '#bae6fd');
       }
     }
     if (ent.defId === 'lantern_krill') {
-      this.spawnFloatingText(ent.x, ent.y - 16, 'Lantern Glow!', '#5eead4');
+      this.spawnFloatingText(ent.x, ent.y - 16, 'Fener Parıltısı!', '#5eead4');
     }
 
     // Spawn shell pickups
@@ -940,7 +940,7 @@ export class Simulation {
       p.invulnTimer = 1.2;
       this.callbacks.onShellBlock();
       this.spawnRing(p.x, p.y, 48, '#a5f3fc');
-      this.spawnFloatingText(p.x, p.y - 24, 'Bubble Blocked!', '#a5f3fc');
+      this.spawnFloatingText(p.x, p.y - 24, 'Baloncuk Korudu!', '#a5f3fc');
       return;
     }
 
@@ -950,7 +950,7 @@ export class Simulation {
       p.invulnTimer = 1.3;
       this.callbacks.onShellBlock();
       this.spawnRing(p.x, p.y, 50, '#bae6fd');
-      this.spawnFloatingText(p.x, p.y - 24, 'Shell Absorbed!', '#bae6fd');
+      this.spawnFloatingText(p.x, p.y - 24, 'Kabuk Emdi!', '#bae6fd');
       return;
     }
 
@@ -964,7 +964,7 @@ export class Simulation {
 
     this.callbacks.onDamage();
     this.callbacks.onScreenShake(10);
-    this.spawnFloatingText(p.x, p.y - 24, '-1 Heart', '#fb7185');
+    this.spawnFloatingText(p.x, p.y - 24, '-1 Kalp', '#fb7185');
 
     if (p.hearts <= 0) {
       this.callbacks.onPlayerDefeated();
@@ -1010,7 +1010,7 @@ export class Simulation {
         pearl.collected = true;
         g.harmony = Math.min(100, g.harmony + 20);
         this.spawnRing(pearl.x, pearl.y, 45, '#fef08a');
-        this.spawnFloatingText(pearl.x, pearl.y - 16, 'Harmony +20%!', '#fef08a');
+        this.spawnFloatingText(pearl.x, pearl.y - 16, 'Uyum +%20!', '#fef08a');
         this.callbacks.onShell(3);
       }
     }
@@ -1019,7 +1019,7 @@ export class Simulation {
       g.aiState = 'calmed';
       this.world.exitGate.open = true;
       this.spawnRing(g.x, g.y, 140, '#86efac');
-      this.spawnFloatingText(g.x, g.y - 40, `${g.name} Calmed!`, '#86efac');
+      this.spawnFloatingText(g.x, g.y - 40, `${g.name} Sakinleşti!`, '#86efac');
       return;
     }
 
@@ -1051,7 +1051,7 @@ export class Simulation {
         g.targetX = targetX;
         g.targetY = targetY;
         this.callbacks.onTelegraph();
-        this.callbacks.onHint('guardian', 'Bait its charge into a glowing Coral Pillar to stun it!');
+        this.callbacks.onHint('guardian', 'Sersemletmek için hücumunu parlayan bir Mercan Sütununa çek!');
       }
     } else if (g.aiState === 'windup') {
       g.vx *= 0.85;
@@ -1079,7 +1079,7 @@ export class Simulation {
           this.callbacks.onGuardianStun();
           this.callbacks.onScreenShake(12);
           this.spawnRing(obs.x, obs.y, 110, '#fbbf24');
-          this.spawnFloatingText(g.x, g.y - 36, 'Stunned! Harmony +35%', '#fbbf24');
+          this.spawnFloatingText(g.x, g.y - 36, 'Sersemledi! Uyum +%35', '#fbbf24');
           this.callbacks.onObjectiveComplete('guardian_stun', 0);
 
           // Spill edible morsels
@@ -1192,7 +1192,7 @@ export class Simulation {
     this.zoneShellsEarned += amount;
     this.totalShellsInRun += amount;
     this.callbacks.onShell(amount);
-    this.spawnFloatingText(x, y - 10, `+${amount} Shells`, '#fef08a');
+    this.spawnFloatingText(x, y - 10, `+${amount} Kabuk`, '#fef08a');
 
     if (this.hasUpgrade('pearl_harvester')) {
       this.pearlHeartCounter += amount;
@@ -1200,7 +1200,7 @@ export class Simulation {
         this.pearlHeartCounter -= 25;
         if (this.player.hearts < this.player.maxHearts) {
           this.player.hearts += 1;
-          this.spawnFloatingText(this.player.x, this.player.y - 26, '+1 Heart!', '#86efac');
+          this.spawnFloatingText(this.player.x, this.player.y - 26, '+1 Kalp!', '#86efac');
         }
       }
     }
@@ -1252,7 +1252,7 @@ export class Simulation {
       if (!gate.open && this.zoneGrowth >= this.world.growthGoal) {
         gate.open = true;
         this.spawnRing(gate.x, gate.y, 110, '#4ade80');
-        this.spawnFloatingText(this.player.x, this.player.y - 28, 'Exit Current Open!', '#86efac');
+        this.spawnFloatingText(this.player.x, this.player.y - 28, 'Çıkış Akıntısı Açıldı!', '#86efac');
       }
     }
 

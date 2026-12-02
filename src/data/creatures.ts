@@ -1,10 +1,10 @@
 import type { CreatureDef } from '../types/game';
 
 export const CREATURES: Record<string, CreatureDef> = {
-  // === PREY & TREATS (8) ===
+  // === AVLAR VE İKRAMLAR (8) ===
   plankton_puff: {
     id: 'plankton_puff',
-    name: 'Plankton Puff',
+    name: 'Plankton Pufu',
     category: 'prey',
     shape: 'plankton',
     behavior: 'drift',
@@ -17,11 +17,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#e8fff1',
     eyeColor: '#1b4332',
     regions: ['kelp_garden', 'tide_pool', 'shipwreck_maze', 'biolume_trench', 'stormy_water'],
-    journalNote: 'A buoyant little sea-tuft that drifts in sunlit currents. Easy first bites for tiny fish.'
+    journalNote: 'Güneşli akıntılarda süzülen neşeli küçük bir deniz yumağı. Minik balıklar için en kolay ilk lokma.'
   },
   sun_minnow: {
     id: 'sun_minnow',
-    name: 'Sun Minnow',
+    name: 'Güneş Sazanı',
     category: 'prey',
     shape: 'minnow',
     behavior: 'skittish',
@@ -34,11 +34,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#fff3b0',
     eyeColor: '#1d2d44',
     regions: ['kelp_garden', 'tide_pool', 'shipwreck_maze', 'stormy_water'],
-    journalNote: 'Quick golden swimmers that dart away when startled. A short dash catches them cleanly.'
+    journalNote: 'Ürkünce hızla kaçan çevik altın yüzücüler. Kısa bir atılımla kolayca yakalanır.'
   },
   puffberry: {
     id: 'puffberry',
-    name: 'Sea Puffberry',
+    name: 'Deniz Pufmeyvesi',
     category: 'prey',
     shape: 'berry',
     behavior: 'drift',
@@ -51,11 +51,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#ffe5ec',
     eyeColor: '#3d1c2e',
     regions: ['kelp_garden', 'tide_pool', 'shipwreck_maze'],
-    journalNote: 'Sweet floating kelp-fruit prized by reef guppies. Never flees, always delicious.'
+    journalNote: 'Resif balıklarının bayıldığı tatlı, yüzen yosun meyvesi. Hiç kaçmaz, her zaman lezzetlidir.'
   },
   glass_shrimp: {
     id: 'glass_shrimp',
-    name: 'Glass Shrimp',
+    name: 'Cam Karides',
     category: 'prey',
     shape: 'shrimp',
     behavior: 'skittish',
@@ -68,11 +68,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#ffffff',
     eyeColor: '#13315c',
     regions: ['tide_pool', 'shipwreck_maze', 'biolume_trench'],
-    journalNote: 'Translucent moonlit acrobats that flick backward when approached.'
+    journalNote: 'Yaklaşıldığında geriye doğru sıçrayan yarı saydam mehtap akrobatları.'
   },
   lantern_krill: {
     id: 'lantern_krill',
-    name: 'Lantern Krill',
+    name: 'Fener Krili',
     category: 'prey',
     shape: 'krill',
     behavior: 'drift',
@@ -85,11 +85,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#c7fff6',
     eyeColor: '#0b2545',
     regions: ['biolume_trench', 'tide_pool'],
-    journalNote: 'Bioluminescent krill whose gentle glow temporarily widens your visibility in deep trenches.'
+    journalNote: 'Yumuşak parıltısı derin çukurlarda görüş alanını geçici olarak genişleten ışıklı kril.'
   },
   starlet_dart: {
     id: 'starlet_dart',
-    name: 'Starlet Dart',
+    name: 'Yıldız Okbalığı',
     category: 'prey',
     shape: 'starlet',
     behavior: 'skittish',
@@ -102,11 +102,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#ff7979',
     eyeColor: '#2c2c54',
     regions: ['kelp_garden', 'shipwreck_maze', 'stormy_water'],
-    journalNote: 'Plucky reef-hoppers with comet tails. Worth generous growth once you reach Tier 2.'
+    journalNote: 'Kuyruklu yıldız gibi süzülen cesur resif zıplayıcıları. 2. boyuta ulaştığında bol büyüme verir.'
   },
   pearl_clam: {
     id: 'pearl_clam',
-    name: 'Pearl Clam',
+    name: 'İnci İstiridyesi',
     category: 'prey',
     shape: 'clam',
     behavior: 'clam_pulse',
@@ -119,11 +119,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#fef3c7',
     eyeColor: '#3b0764',
     regions: ['tide_pool', 'shipwreck_maze', 'biolume_trench'],
-    journalNote: 'Shy bivalves that bob slowly and open to reveal gleaming pearls and rich shells.'
+    journalNote: 'Yavaşça sallanıp parlayan inciler ve bol kabuk sunmak için kabuğunu aralayan utangaç istiridye.'
   },
   storm_sardine: {
     id: 'storm_sardine',
-    name: 'Storm Sardine',
+    name: 'Fırtına Sardalyesi',
     category: 'prey',
     shape: 'sardine',
     behavior: 'skittish',
@@ -136,13 +136,13 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#e0f2fe',
     eyeColor: '#0c4a6e',
     regions: ['stormy_water', 'biolume_trench'],
-    journalNote: 'Silver open-water sprinters that ride riptides in lively schools.'
+    journalNote: 'Akıntılara kapılıp neşeli sürüler halinde yüzen gümüş açık deniz koşucuları.'
   },
 
-  // === PREDATORS & HAZARDS (6 entity types + Sea-Hawk surface hazard) ===
+  // === AVCILAR VE TEHLİKELER (6) ===
   snapper_perch: {
     id: 'snapper_perch',
-    name: 'Snapper Perch',
+    name: 'Kıskaç Levrek',
     category: 'predator',
     shape: 'snapper',
     behavior: 'patrol_chase',
@@ -155,11 +155,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#fda4af',
     eyeColor: '#fff1f2',
     regions: ['kelp_garden', 'tide_pool', 'stormy_water'],
-    journalNote: 'Territorial reef bullies. They flash an alert sign before giving a short, determined chase.'
+    journalNote: 'Bölgeci resif kabadayıları. Kısa ama kararlı bir kovalamacadan önce "!" uyarısı verirler.'
   },
   crevice_eel: {
     id: 'crevice_eel',
-    name: 'Crevice Eel',
+    name: 'Kaya Yılanbalığı',
     category: 'predator',
     shape: 'eel',
     behavior: 'ambush_tether',
@@ -172,11 +172,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#ddd6fe',
     eyeColor: '#fef08a',
     regions: ['tide_pool', 'shipwreck_maze', 'biolume_trench'],
-    journalNote: 'Coils near rocky alcoves, wiggles as a warning, then lunges outward before snapping back.'
+    journalNote: 'Kayalık oyukların yanında kıvrılır, uyarı verip ileri atılır ve sonra yuvasına geri çekilir.'
   },
   barnacle_crab: {
     id: 'barnacle_crab',
-    name: 'Barnacle Crab',
+    name: 'Midyeli Yengeç',
     category: 'predator',
     shape: 'crab',
     behavior: 'guard_cache',
@@ -189,11 +189,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#fed7aa',
     eyeColor: '#1c1917',
     regions: ['shipwreck_maze', 'kelp_garden', 'tide_pool'],
-    journalNote: 'Grumpy treasure-keepers that patrol near shell caches. Patience lets you slip past cleanly.'
+    journalNote: 'Kabuk zulalarının başında devriye gezen huysuz hazine bekçileri. Sabırla yanından süzülebilirsin.'
   },
   pike_lancer: {
     id: 'pike_lancer',
-    name: 'Pike Lancer',
+    name: 'Mızrak Turna',
     category: 'predator',
     shape: 'pike',
     behavior: 'telegraph_dart',
@@ -206,11 +206,11 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#fecdd3',
     eyeColor: '#fef9c3',
     regions: ['shipwreck_maze', 'stormy_water', 'biolume_trench'],
-    journalNote: 'Pauses to project a shimmering aim line, then darts straight ahead. Sidestep perpendicular!'
+    journalNote: 'Durup parlayan bir nişan çizgisi çıkarır, ardından dümdüz fırlar. Yana doğru kaçın!'
   },
   mesmer_angler: {
     id: 'mesmer_angler',
-    name: 'Mesmer Angler',
+    name: 'Büyülü Fenerbalığı',
     category: 'predator',
     shape: 'angler',
     behavior: 'lure_drift',
@@ -223,15 +223,15 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#5eead4',
     eyeColor: '#fef08a',
     regions: ['biolume_trench', 'shipwreck_maze'],
-    journalNote: 'Dangles a glowing pearl lure that creates a gentle pull. Dash out if you drift too close.'
+    journalNote: 'Yaklaşınca hafifçe kendine çeken parlak bir inci fener sallar. Çok yaklaşırsan atılımla uzaklaş.'
   },
   moon_jelly: {
     id: 'moon_jelly',
-    name: 'Moon Jelly',
+    name: 'Ay Denizanası',
     category: 'predator',
     shape: 'jelly',
     behavior: 'jelly_pulse',
-    sizeTier: 99, // always a hazard to dodge
+    sizeTier: 99,
     radius: 26,
     baseSpeed: 42,
     growthValue: 0,
@@ -240,7 +240,7 @@ export const CREATURES: Record<string, CreatureDef> = {
     accentColor: '#fae8ff',
     eyeColor: '#fdf4ff',
     regions: ['tide_pool', 'biolume_trench', 'stormy_water'],
-    journalNote: 'Dreamy pulsing drifters. Beautiful to watch, but their trailing tendrils deliver a sharp sting!'
+    journalNote: 'Rüya gibi süzülen gezginler. İzlemesi güzel ama dokunaçları yakıcı bir şok verir!'
   }
 };
 

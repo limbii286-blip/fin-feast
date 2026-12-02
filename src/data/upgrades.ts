@@ -4,166 +4,166 @@ import type { SeededRNG } from '../utils/prng';
 export const UPGRADES: UpgradeDef[] = [
   {
     id: 'jetstream_fins',
-    name: 'Jetstream Fins',
+    name: 'Jet Akımı Yüzgeçleri',
     rarity: 'common',
     icon: 'upg_fins',
-    shortTag: 'Mobility',
-    description: '+18% Swim Speed and +25% sharper turning control.',
-    synergyHint: 'Pairs well with Riptide Dancer'
+    shortTag: 'Hareket',
+    description: '+%18 Yüzme Hızı ve +%25 daha keskin dönüş kontrolü.',
+    synergyHint: 'Akıntı Dansçısı ile harika uyum sağlar'
   },
   {
     id: 'gulp_magnet',
-    name: 'Gulp Magnet',
+    name: 'Yutma Mıknatısı',
     rarity: 'common',
     icon: 'upg_magnet',
-    shortTag: 'Feeding',
-    description: '+30% Bite Range and +20% wider feeding arc.',
-    synergyHint: 'Pairs well with Titan Jaw'
+    shortTag: 'Beslenme',
+    description: '+%30 Isırma Menzili ve +%20 daha geniş beslenme açısı.',
+    synergyHint: 'Dev Çene ile çok güçlüdür'
   },
   {
     id: 'gourmet_palate',
-    name: 'Gourmet Palate',
+    name: 'Gurme Damak',
     rarity: 'rare',
     icon: 'upg_gourmet',
-    shortTag: 'Diet Combo',
-    description: 'Eating 3 different species in a row triggers Feast Surge (+35% Growth & +15% Speed for 8s).',
-    synergyHint: 'Great in varied reefs'
+    shortTag: 'Diyet Kombosu',
+    description: 'Üst üste 3 farklı tür yemek Şölen Coşkusunu tetikler (8 sn +%35 Büyüme ve +%15 Hız).',
+    synergyHint: 'Çeşitli resiflerde parlar'
   },
   {
     id: 'sugar_rush',
-    name: 'Sea-Berry Rush',
+    name: 'Pufmeyve Coşkusu',
     rarity: 'common',
     icon: 'upg_rush',
-    shortTag: 'Feeding',
-    description: 'Every meal grants a crisp 1.4s speed burst (+25% Speed).',
-    synergyHint: 'Chains cleanly with Siphon Dash'
+    shortTag: 'Beslenme',
+    description: 'Her lokmadan sonra 1.4 sn boyunca +%25 Hız patlaması kazanırsın.',
+    synergyHint: 'Sifon Atılımı ile akıcı zincirlenir'
   },
   {
     id: 'decoy_bubble',
-    name: 'Decoy Bubble',
+    name: 'Yem Baloncuğu',
     rarity: 'rare',
     icon: 'upg_decoy',
-    shortTag: 'Defense',
-    description: 'Dashing leaves behind a shimmering decoy fish for 3s that lures predators away.',
-    synergyHint: 'Strong vs. Guardians & Anglers'
+    shortTag: 'Savunma',
+    description: 'Atılım yaptığında 3 sn boyunca avcıları üzerine çeken parıldayan bir sahte balık bırakır.',
+    synergyHint: 'Muhafızlara karşı çok etkilidir'
   },
   {
     id: 'nautilus_shell',
-    name: 'Nautilus Shell',
+    name: 'Nautilus Kabuğu',
     rarity: 'rare',
     icon: 'upg_nautilus',
-    shortTag: 'Shield',
-    description: 'Absorbs 1 hit per zone (or recharges after eating 16 prey).'
+    shortTag: 'Kalkan',
+    description: 'Bölge başına 1 darbeyi emer (veya 16 av yedikten sonra yeniden şarj olur).'
   },
   {
     id: 'risk_compass',
-    name: 'Risk Compass',
+    name: 'Risk Pusulası',
     rarity: 'rare',
     icon: 'upg_compass',
-    shortTag: 'Exploration',
-    description: 'Reveals Secret Grottos on your compass, +35% Shell drops, and +1 Upgrade Reroll.'
+    shortTag: 'Keşif',
+    description: 'Gizli Mağaraları pusulada gösterir, +%35 Kabuk düşürür ve +1 Yenileme hakkı verir.'
   },
   {
     id: 'pip_wrasse',
-    name: 'Pip the Cleaner Wrasse',
+    name: 'Temizleyici Balık Pip',
     rarity: 'rare',
     icon: 'upg_wrasse',
-    shortTag: 'Companion',
-    description: 'A friendly companion swims beside you, nibbling nearby plankton and dropping a Heal Bubble every 25s.'
+    shortTag: 'Yoldaş',
+    description: 'Yanında yüzen sevimli bir dost her 25 saniyede bir İyileşme Baloncuğu bırakır.'
   },
   {
     id: 'glowfin_buddy',
-    name: 'Glowfin Buddy',
+    name: 'Parıltı Dostu',
     rarity: 'common',
     icon: 'upg_glowfin',
-    shortTag: 'Companion',
-    description: 'A luminous little friend widens your trench light aura and gently nudges hidden prey toward you.'
+    shortTag: 'Yoldaş',
+    description: 'Işıldayan küçük dostun derin çukurlardaki görüş haleni genişletir.'
   },
   {
     id: 'puffer_counter',
-    name: 'Puffer Puff',
+    name: 'Balon Dalgası',
     rarity: 'common',
     icon: 'upg_puffer',
-    shortTag: 'Defense',
-    description: 'Dashing releases a soft water shockwave that nudges nearby predators back.'
+    shortTag: 'Savunma',
+    description: 'Atılım yaptığında yakındaki avcıları geri iten yumuşak bir su dalgası yayar.'
   },
   {
     id: 'riptide_dancer',
-    name: 'Riptide Dancer',
+    name: 'Akıntı Dansçısı',
     rarity: 'common',
     icon: 'upg_riptide',
-    shortTag: 'Mobility',
-    description: 'Swimming inside ocean currents doubles Dash recharge speed and boosts speed +25%.'
+    shortTag: 'Hareket',
+    description: 'Okyanus akıntılarında yüzerken Atılım dolumu iki kat hızlanır ve hızın +%25 artar.'
   },
   {
     id: 'kelp_ghost',
-    name: 'Kelp Ghost',
+    name: 'Yosun Hayaleti',
     rarity: 'common',
     icon: 'upg_kelp',
-    shortTag: 'Stealth',
-    description: 'Slipping out of hiding kelp keeps you camouflaged from predators for 2.5s.'
+    shortTag: 'Gizlilik',
+    description: 'Saklanma yosunundan çıktıktan sonra 2.5 sn daha avcılara görünmez kalırsın.'
   },
   {
     id: 'pearl_harvester',
-    name: 'Pearl Harvester',
+    name: 'İnci Toplayıcı',
     rarity: 'common',
     icon: 'upg_harvester',
-    shortTag: 'Economy',
-    description: '+25% Shell value and restores 1 Heart every 25 Shells collected.'
+    shortTag: 'Ekonomi',
+    description: '+%25 Kabuk değeri ve toplanan her 25 Kabukta 1 Kalp iyileştirir.'
   },
   {
     id: 'siphon_dash',
-    name: 'Siphon Dash',
+    name: 'Sifon Atılımı',
     rarity: 'rare',
     icon: 'upg_siphon',
-    shortTag: 'Feeding',
-    description: 'Dashing through edible prey automatically gulps them and refunds 35% Dash cooldown.'
+    shortTag: 'Beslenme',
+    description: 'Yenebilir avların içinden atılmak onları otomatik yutar ve %35 Atılım süresi iade eder.'
   },
   {
     id: 'hearty_coral',
-    name: 'Hearty Coral',
+    name: 'Can Mercanı',
     rarity: 'common',
     icon: 'upg_coral',
-    shortTag: 'Vitality',
-    description: '+1 Max Heart and immediately restores 1 Heart.'
+    shortTag: 'Dayanıklılık',
+    description: '+1 Maks. Kalp ve anında 1 Kalp iyileştirir.'
   },
 
-  // === 4 ABYSSAL MUTATIONS ===
+  // === 4 DERİNLİK MUTASYONU ===
   {
     id: 'mut_glass_minnow',
-    name: 'Glass-Minnow Form',
+    name: 'Cam Sazan Formu',
     rarity: 'mutation',
     icon: 'upg_mut_glass',
-    shortTag: 'Mutation',
-    description: '22% smaller hurtbox, +28% Swim Speed, and -20% Dash cooldown.',
-    tradeOff: 'Trade-off: -1 Max Heart (minimum 2).'
+    shortTag: 'Mutasyon',
+    description: '%22 daha küçük isabet alanı, +%28 Yüzme Hızı ve -%20 Atılım bekleme süresi.',
+    tradeOff: 'Bedel: -1 Maks. Kalp (en az 2).'
   },
   {
     id: 'mut_titan_jaw',
-    name: 'Titan-Jaw Mutation',
+    name: 'Dev Çene Mutasyonu',
     rarity: 'mutation',
     icon: 'upg_mut_jaw',
-    shortTag: 'Mutation',
-    description: 'Eat creatures 0.45 tiers larger than normal with +40% Bite Range.',
-    tradeOff: 'Trade-off: +40% Dash cooldown and slightly heavier turning.'
+    shortTag: 'Mutasyon',
+    description: 'Normalden 0.45 kademe daha büyük canlıları ye ve +%40 Isırma Menzili kazan.',
+    tradeOff: 'Bedel: +%40 Atılım bekleme süresi ve biraz daha ağır dönüş.'
   },
   {
     id: 'mut_electric_scales',
-    name: 'Electric Scales',
+    name: 'Elektrikli Pullar',
     rarity: 'mutation',
     icon: 'upg_mut_electric',
-    shortTag: 'Mutation',
-    description: 'Dashing emits a 1.6s stun pulse that briefly dazes nearby predators.',
-    tradeOff: 'Trade-off: Glowing scales let predators spot you from +25% further away.'
+    shortTag: 'Mutasyon',
+    description: 'Atılım yaptığında yakındaki avcıları 1.6 sn sersemleten bir şok halkası yayar.',
+    tradeOff: 'Bedel: Parlayan pullar avcıların seni +%25 daha uzaktan fark etmesine yol açar.'
   },
   {
     id: 'mut_tide_glutton',
-    name: 'Tide-Glutton Metabolism',
+    name: 'Gelgit Oburu Metabolizması',
     rarity: 'mutation',
     icon: 'upg_mut_glutton',
-    shortTag: 'Mutation',
-    description: '+45% Growth per meal and every eat refunds 25% Dash cooldown.',
-    tradeOff: 'Trade-off: Going 8s without eating slowly nibbles away excess growth.'
+    shortTag: 'Mutasyon',
+    description: 'Öğün başına +%45 Büyüme ve her yeme %25 Atılım süresi iadesi.',
+    tradeOff: 'Bedel: 8 sn boyunca yemek yemezsen fazla büyümen yavaşça azalır.'
   }
 ];
 

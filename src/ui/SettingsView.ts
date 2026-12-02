@@ -19,12 +19,12 @@ export class SettingsView {
     onResetSave?: () => void
   ): void {
     const kbRows: Array<{ key: keyof KeyBindings; label: string }> = [
-      { key: 'up', label: 'Swim Up' },
-      { key: 'down', label: 'Swim Down' },
-      { key: 'left', label: 'Swim Left' },
-      { key: 'right', label: 'Swim Right' },
-      { key: 'dash', label: 'Dash' },
-      { key: 'pause', label: 'Pause' }
+      { key: 'up', label: 'Yukarı Yüz' },
+      { key: 'down', label: 'Aşağı Yüz' },
+      { key: 'left', label: 'Sola Yüz' },
+      { key: 'right', label: 'Sağa Yüz' },
+      { key: 'dash', label: 'Atılım (Dash)' },
+      { key: 'pause', label: 'Duraklat' }
     ];
 
     const bodyHtml =
@@ -32,45 +32,45 @@ export class SettingsView {
         ? `
       <div class="grid-2">
         <div class="card">
-          <h3>Audio Mixer</h3>
-          ${this.sliderRow('Master', 'masterVolume', 'masterMuted', settings)}
-          ${this.sliderRow('Music', 'musicVolume', 'musicMuted', settings)}
-          ${this.sliderRow('Water Ambience', 'ambienceVolume', 'ambienceMuted', settings)}
-          ${this.sliderRow('Sound Effects', 'sfxVolume', 'sfxMuted', settings)}
+          <h3>Ses Mikseri</h3>
+          ${this.sliderRow('Ana Ses', 'masterVolume', 'masterMuted', settings)}
+          ${this.sliderRow('Müzik', 'musicVolume', 'musicMuted', settings)}
+          ${this.sliderRow('Su Ortamı', 'ambienceVolume', 'ambienceMuted', settings)}
+          ${this.sliderRow('Efektler', 'sfxVolume', 'sfxMuted', settings)}
         </div>
         <div class="card">
-          <h3>Controls & Accessibility</h3>
-          <label style="font-size:0.86rem">Control Mode
+          <h3>Kontroller ve Erişilebilirlik</h3>
+          <label style="font-size:0.86rem">Kontrol Modu
             <select id="ctrl-mode" class="btn btn-secondary" style="width:100%;margin-top:4px;text-align:left">
               ${(
                 [
-                  ['hybrid', 'Hybrid (Keyboard + Mouse Drag)'],
-                  ['keyboard', 'Keyboard Only'],
-                  ['mouse_follow', 'Mouse Follow'],
-                  ['touch_joystick', 'Touch Virtual Joystick'],
-                  ['touch_drag', 'Touch Drag-to-Steer']
+                  ['hybrid', 'Hibrit (Klavye + Fare Sürükleme)'],
+                  ['keyboard', 'Sadece Klavye'],
+                  ['mouse_follow', 'Fare Takibi'],
+                  ['touch_joystick', 'Dokunmatik Sanal Çubuk'],
+                  ['touch_drag', 'Dokunmatik Sürükle-Yönlendir']
                 ] as Array<[ControlMode, string]>
               )
                 .map(([v, l]) => `<option value="${v}" ${settings.controlMode === v ? 'selected' : ''}>${l}</option>`)
                 .join('')}
             </select>
           </label>
-          <label style="font-size:0.86rem">Screen Shake (${Math.round(settings.screenShake * 100)}%)
+          <label style="font-size:0.86rem">Ekran Sarsıntısı (%${Math.round(settings.screenShake * 100)})
             <input type="range" id="shake-range" min="0" max="100" value="${Math.round(settings.screenShake * 100)}" style="width:100%" />
           </label>
           <label class="row" style="font-size:0.88rem;cursor:pointer">
-            <input type="checkbox" id="chk-reduced-fx" ${settings.reducedFx ? 'checked' : ''} /> Reduced Visual Effects
+            <input type="checkbox" id="chk-reduced-fx" ${settings.reducedFx ? 'checked' : ''} /> Azaltılmış Görsel Efektler
           </label>
           <label class="row" style="font-size:0.88rem;cursor:pointer">
-            <input type="checkbox" id="chk-contrast" ${settings.highContrastShapes ? 'checked' : ''} /> High-Contrast Shape Indicators
+            <input type="checkbox" id="chk-contrast" ${settings.highContrastShapes ? 'checked' : ''} /> Yüksek Kontrastlı Şekil Göstergeleri
           </label>
         </div>
       </div>
 
       <div class="card" style="margin-top:12px">
         <div class="row" style="justify-content:space-between">
-          <h3>Keybindings</h3>
-          <button class="btn btn-secondary" id="reset-keys-btn" style="padding:5px 10px;font-size:0.8rem">Reset Keys</button>
+          <h3>Tuş Atamaları</h3>
+          <button class="btn btn-secondary" id="reset-keys-btn" style="padding:5px 10px;font-size:0.8rem">Tuşları Sıfırla</button>
         </div>
         <div class="grid-3">
           ${kbRows
@@ -79,7 +79,7 @@ export class SettingsView {
             <div class="row" style="justify-content:space-between;background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px">
               <span style="font-size:0.85rem">${r.label}</span>
               <button class="btn btn-secondary" data-bind-key="${r.key}" style="padding:4px 10px;font-size:0.8rem">
-                ${this.capturingKey === r.key ? 'Press key...' : formatKeyCode(settings.keybindings[r.key])}
+                ${this.capturingKey === r.key ? 'Tuşa bas...' : formatKeyCode(settings.keybindings[r.key])}
               </button>
             </div>
           `
@@ -90,7 +90,7 @@ export class SettingsView {
       ${
         onResetSave
           ? `<div class="row" style="margin-top:12px;justify-content:flex-end">
-              <button class="btn btn-danger" id="reset-save-btn">Reset Saved Progress</button>
+              <button class="btn btn-danger" id="reset-save-btn">Kayıtlı İlerlemeyi Sıfırla</button>
             </div>`
           : ''
       }
@@ -98,17 +98,17 @@ export class SettingsView {
         : `
       <div class="grid-2">
         <div class="card">
-          <h3>Swimming & Feeding</h3>
+          <h3>Yüzme ve Beslenme</h3>
           <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.5">
-            Steer with WASD / Arrow keys, click-drag, or touch. Creatures with a soft green/gold outline are small enough to eat.
-            Larger predators show a red warning triangle (▲) and flash "!" or an aim line before lunging.
+            WASD / Ok tuşları, fare sürükleme veya dokunmatik ile yön ver. Yeşil veya altın halkalı canlılar
+            yiyebileceğin kadar küçüktür. Büyük avcılar kırmızı uyarı üçgeni gösterir ve atılmadan önce "!" veya nişan çizgisi çıkarır.
           </p>
         </div>
         <div class="card">
-          <h3>Dash, Kelp & Guardians</h3>
+          <h3>Atılım, Yosunlar ve Muhafızlar</h3>
           <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.5">
-            Press Space (or Right-Click / Touch Dash) to dart out of trouble. Hide inside swaying Kelp patches to break predator sight,
-            and bait big Guardians into glowing Coral Pillars to stun them!
+            Tehlikeden kaçmak için Boşluk (veya Sağ Tık / Dokunmatik Atılım) kullan. Salınan yosunların içine girerek
+            avcıların görüşünden gizlenebilir, büyük Muhafızları parlayan Mercan Sütunlarına çarptırarak sersemletebilirsin!
           </p>
         </div>
       </div>
@@ -117,12 +117,12 @@ export class SettingsView {
     this.root.innerHTML = `
       <div class="panel reef-shell" style="max-width:780px">
         <div class="row" style="justify-content:space-between;margin-bottom:12px">
-          <h2>Settings & Field Guide</h2>
-          <button class="btn btn-primary" id="settings-close-btn">Done</button>
+          <h2>Ayarlar ve Saha Rehberi</h2>
+          <button class="btn btn-primary" id="settings-close-btn">Tamam</button>
         </div>
         <div class="tabs">
-          <button class="tab-btn ${this.activeTab === 'audio_controls' ? 'active' : ''}" id="tab-ac">Audio & Controls</button>
-          <button class="tab-btn ${this.activeTab === 'guide' ? 'active' : ''}" id="tab-guide">How to Play</button>
+          <button class="tab-btn ${this.activeTab === 'audio_controls' ? 'active' : ''}" id="tab-ac">Ses ve Kontroller</button>
+          <button class="tab-btn ${this.activeTab === 'guide' ? 'active' : ''}" id="tab-guide">Nasıl Oynanır?</button>
         </div>
         ${bodyHtml}
       </div>
@@ -200,7 +200,7 @@ export class SettingsView {
     });
 
     this.root.querySelector('#reset-save-btn')?.addEventListener('click', () => {
-      if (onResetSave && confirm('Reset all saved shells, unlocks, and journal entries?')) {
+      if (onResetSave && confirm('Tüm kayıtlı kabuklar, açılan içerikler ve günlük kayıtları sıfırlansın mı?')) {
         onResetSave();
         onClose();
       }
@@ -220,7 +220,7 @@ export class SettingsView {
         <span>${label}</span>
         <div class="row" style="gap:6px">
           <input type="range" data-vol="${volKey}" min="0" max="100" value="${val}" style="width:110px" />
-          <button class="btn btn-secondary" data-mute="${muteKey}" style="padding:3px 8px;font-size:0.78rem">${muted ? 'Muted' : 'On'}</button>
+          <button class="btn btn-secondary" data-mute="${muteKey}" style="padding:3px 8px;font-size:0.78rem">${muted ? 'Sessiz' : 'Açık'}</button>
         </div>
       </div>
     `;

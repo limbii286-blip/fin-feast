@@ -190,8 +190,11 @@ export class InputManager {
 export function formatKeyCode(code: string): string {
   if (code.startsWith('Key')) return code.slice(3);
   if (code.startsWith('Digit')) return code.slice(5);
-  if (code === 'Space') return 'Space';
+  if (code === 'Space') return 'Boşluk';
   if (code === 'Escape') return 'Esc';
-  if (code.startsWith('Arrow')) return code.slice(5) + ' Arrow';
+  if (code === 'ArrowUp') return 'Yukarı Ok';
+  if (code === 'ArrowDown') return 'Aşağı Ok';
+  if (code === 'ArrowLeft') return 'Sol Ok';
+  if (code === 'ArrowRight') return 'Sağ Ok';
   return code;
 }

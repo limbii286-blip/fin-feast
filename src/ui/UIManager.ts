@@ -70,18 +70,18 @@ export class UIManager {
         <div style="margin-bottom:8px">${iconSvg('emblem', 68)}</div>
         <h1 class="title-logo">FIN'N FEAST</h1>
         <p class="title-sub">
-          A cozy, bite-sized ocean roguelike. Swim through living reefs, feast on smaller creatures,
-          outsmart playful predators, and grow your home cove.
+          Sevimli ve tempolu bir okyanus macerası. Canlı resiflerde yüz, küçük canlılarla beslen,
+          kurnaz avcıları alt et ve ana resifini büyüt.
         </p>
         <div class="stack-v" style="align-items:center">
           <button class="btn btn-primary btn-lg" id="title-play-btn" style="width:240px">
-            ${tutorialDone ? 'Enter Lantern Cove' : 'Start Adventure'}
+            ${tutorialDone ? 'Fener Koyu’na Gir' : 'Maceraya Başla'}
           </button>
           <button class="btn btn-secondary" id="title-tut-btn" style="width:240px">
-            ${tutorialDone ? 'Replay Short Tutorial' : 'Play Short Tutorial'}
+            ${tutorialDone ? 'Kısa Eğitimi Tekrarla' : 'Kısa Eğitimi Oyna'}
           </button>
           <button class="btn btn-secondary row-inline" id="title-set-btn" style="width:240px;justify-content:center">
-            ${iconSvg('settings', 16)} Settings & Guide
+            ${iconSvg('settings', 16)} Ayarlar ve Rehber
           </button>
         </div>
       </div>
@@ -96,14 +96,14 @@ export class UIManager {
     this.setTouchControlsVisible(false);
     this.overlayRoot.innerHTML = `
       <div class="panel title-card" style="max-width:400px">
-        <h2 style="font-size:1.7rem;margin-bottom:8px">Expedition Paused</h2>
+        <h2 style="font-size:1.7rem;margin-bottom:8px">Sefer Duraklatıldı</h2>
         <p style="color:var(--text-muted);margin-bottom:18px;font-size:0.9rem">
-          Take a breath in the calm water.
+          Sakin sularda kısa bir nefes al.
         </p>
         <div class="stack-v" style="align-items:center">
-          <button class="btn btn-primary btn-lg" id="pause-resume-btn" style="width:220px">Resume</button>
-          <button class="btn btn-secondary row-inline" id="pause-set-btn" style="width:220px;justify-content:center">${iconSvg('settings', 16)} Settings & Guide</button>
-          <button class="btn btn-danger" id="pause-quit-btn" style="width:220px">Return to Home Reef</button>
+          <button class="btn btn-primary btn-lg" id="pause-resume-btn" style="width:220px">Devam Et</button>
+          <button class="btn btn-secondary row-inline" id="pause-set-btn" style="width:220px;justify-content:center">${iconSvg('settings', 16)} Ayarlar ve Rehber</button>
+          <button class="btn btn-danger" id="pause-quit-btn" style="width:220px">Ana Resife Dön</button>
         </div>
       </div>
     `;
@@ -179,7 +179,7 @@ export class UIManager {
       <div class="touch-joystick-base" id="joy-base">
         <div class="touch-joystick-knob" id="joy-knob"></div>
       </div>
-      <button class="touch-dash-btn" id="touch-dash">DASH</button>
+      <button class="touch-dash-btn" id="touch-dash">ATILIM</button>
     `;
 
     const base = this.touchRoot.querySelector('#joy-base') as HTMLElement;

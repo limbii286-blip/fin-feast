@@ -20,7 +20,7 @@ export const FISH_DEFS: Record<FishId, FishDef> = {
   pip: {
     id: 'pip',
     name: 'Pip',
-    title: 'Sunbeam Guppy',
+    title: 'Güneş Lepistesi',
     cost: 0,
     maxHearts: 4,
     speedMult: 1.0,
@@ -28,14 +28,14 @@ export const FISH_DEFS: Record<FishId, FishDef> = {
     biteRangeMult: 1.0,
     dashCooldownMult: 1.0,
     detectRangeMult: 1.0,
-    strength: 'Balanced swimmer with 4 Hearts and nimble turning.',
-    weakness: 'No specialized stat extreme.',
+    strength: '4 Kalpli dengeli yüzücü ve kıvrak dönüş kontrolü.',
+    weakness: 'Özel bir uç istatistiği yok.',
     defaultPalette: 'sunbeam'
   },
   dart: {
     id: 'dart',
     name: 'Dart',
-    title: 'Azure Needlefin',
+    title: 'Gök İğnebalığı',
     cost: 45,
     maxHearts: 3,
     speedMult: 1.18,
@@ -43,14 +43,14 @@ export const FISH_DEFS: Record<FishId, FishDef> = {
     biteRangeMult: 1.0,
     dashCooldownMult: 0.82,
     detectRangeMult: 1.0,
-    strength: '+18% Swim Speed and 18% faster Dash cooldown.',
-    weakness: 'Starts with 3 Hearts instead of 4.',
+    strength: '+%18 Yüzme Hızı ve %18 daha hızlı Atılım dolumu.',
+    weakness: '4 yerine 3 Kalp ile başlar.',
     defaultPalette: 'azure'
   },
   bramble: {
     id: 'bramble',
     name: 'Bramble',
-    title: 'Coral Puffer',
+    title: 'Mercan Balonbalığı',
     cost: 60,
     maxHearts: 5,
     speedMult: 0.92,
@@ -58,14 +58,14 @@ export const FISH_DEFS: Record<FishId, FishDef> = {
     biteRangeMult: 1.2,
     dashCooldownMult: 1.08,
     detectRangeMult: 1.0,
-    strength: 'Starts with 5 Hearts and +20% Bite Range.',
-    weakness: 'Slightly slower cruising speed (-8%).',
+    strength: '5 Kalp ve +%20 Isırma Menzili ile başlar.',
+    weakness: 'Seyir hızı biraz daha yavaştır (-%8).',
     defaultPalette: 'coral'
   },
   luma: {
     id: 'luma',
     name: 'Luma',
-    title: 'Starlight Lantern',
+    title: 'Yıldız Fenerbalığı',
     cost: 80,
     maxHearts: 4,
     speedMult: 1.04,
@@ -73,8 +73,8 @@ export const FISH_DEFS: Record<FishId, FishDef> = {
     biteRangeMult: 1.08,
     dashCooldownMult: 1.0,
     detectRangeMult: 0.95,
-    strength: 'Natural bioluminescent glow widens trench vision and grants +15% Shell luck.',
-    weakness: 'Standard dash cooldown.',
+    strength: 'Doğal ışığı derin çukur görüşünü açar ve +%15 Kabuk şansı verir.',
+    weakness: 'Standart atılım bekleme süresi.',
     defaultPalette: 'starlight'
   }
 };
@@ -89,34 +89,34 @@ export interface PaletteDef {
 }
 
 export const PALETTES: PaletteDef[] = [
-  { id: 'sunbeam', name: 'Sunbeam Gold', body: '#ffbe55', fin: '#ff7b54', belly: '#fff2cc', cost: 0 },
-  { id: 'azure', name: 'Azure Tide', body: '#4cc9f0', fin: '#4361ee', belly: '#e0fbfc', cost: 20 },
-  { id: 'coral', name: 'Coral Blossom', body: '#ff758f', fin: '#ff4d6d', belly: '#ffe5ec', cost: 25 },
-  { id: 'seafoam', name: 'Seafoam Mint', body: '#52d6a6', fin: '#1b998b', belly: '#e6fff5', cost: 25 },
-  { id: 'starlight', name: 'Starlight Violet', body: '#a78bfa', fin: '#ec4899', belly: '#f5f3ff', cost: 35 },
-  { id: 'pearl', name: 'Moon Pearl', body: '#e2e8f0', fin: '#38bdf8', belly: '#ffffff', cost: 40 }
+  { id: 'sunbeam', name: 'Güneş Altını', body: '#ffbe55', fin: '#ff7b54', belly: '#fff2cc', cost: 0 },
+  { id: 'azure', name: 'Gök Mavisi', body: '#4cc9f0', fin: '#4361ee', belly: '#e0fbfc', cost: 20 },
+  { id: 'coral', name: 'Mercan Çiçeği', body: '#ff758f', fin: '#ff4d6d', belly: '#ffe5ec', cost: 25 },
+  { id: 'seafoam', name: 'Deniz Köpüğü', body: '#52d6a6', fin: '#1b998b', belly: '#e6fff5', cost: 25 },
+  { id: 'starlight', name: 'Yıldız Moru', body: '#a78bfa', fin: '#ec4899', belly: '#f5f3ff', cost: 35 },
+  { id: 'pearl', name: 'Ay İncisi', body: '#e2e8f0', fin: '#38bdf8', belly: '#ffffff', cost: 40 }
 ];
 
 export const PATTERNS: Array<{ id: PatternId; name: string; cost: number }> = [
-  { id: 'solid', name: 'Smooth Scales', cost: 0 },
-  { id: 'stripes', name: 'Reef Stripes', cost: 20 },
-  { id: 'spots', name: 'Pebble Spots', cost: 25 },
-  { id: 'iridescent', name: 'Prism Shimmer', cost: 45 }
+  { id: 'solid', name: 'Pürüzsüz Pul', cost: 0 },
+  { id: 'stripes', name: 'Resif Çizgileri', cost: 20 },
+  { id: 'spots', name: 'Çakıl Benekleri', cost: 25 },
+  { id: 'iridescent', name: 'Prizma Parıltısı', cost: 45 }
 ];
 
 export const HATS: Array<{ id: HatId; name: string; cost: number }> = [
-  { id: 'none', name: 'No Hat', cost: 0 },
-  { id: 'sailor_cap', name: 'Sailor Cap', cost: 25 },
-  { id: 'kelp_crown', name: 'Kelp Crown', cost: 30 },
-  { id: 'pearl_tiara', name: 'Pearl Tiara', cost: 45 },
-  { id: 'bubble_dome', name: 'Bubble Helmet', cost: 50 }
+  { id: 'none', name: 'Şapkasız', cost: 0 },
+  { id: 'sailor_cap', name: 'Denizci Şapkası', cost: 25 },
+  { id: 'kelp_crown', name: 'Yosun Tacı', cost: 30 },
+  { id: 'pearl_tiara', name: 'İnci Taç', cost: 45 },
+  { id: 'bubble_dome', name: 'Baloncuk Kaskı', cost: 50 }
 ];
 
 export const TRAILS: Array<{ id: TrailId; name: string; cost: number }> = [
-  { id: 'bubbles', name: 'Soft Bubbles', cost: 0 },
-  { id: 'starlight', name: 'Starlight Dust', cost: 30 },
-  { id: 'sakura', name: 'Sea-Petal Drift', cost: 35 },
-  { id: 'prism', name: 'Rainbow Wake', cost: 55 }
+  { id: 'bubbles', name: 'Yumuşak Baloncuk', cost: 0 },
+  { id: 'starlight', name: 'Yıldız Tozu', cost: 30 },
+  { id: 'sakura', name: 'Deniz Yaprağı', cost: 35 },
+  { id: 'prism', name: 'Gökkuşağı İzi', cost: 55 }
 ];
 
 export interface ReefUpgradeDef {
@@ -130,31 +130,31 @@ export interface ReefUpgradeDef {
 export const REEF_UPGRADES: ReefUpgradeDef[] = [
   {
     id: 'shell_garden',
-    name: 'Shell Garden',
+    name: 'Kabuk Bahçesi',
     icon: 'reef_garden',
     cost: 40,
-    description: 'Grants +1 Upgrade Reroll at the start of every expedition and blooms coral in Lantern Cove.'
+    description: 'Her seferin başında +1 Geliştirme Yenileme hakkı verir ve Fener Koyu’nu süsler.'
   },
   {
     id: 'driftwood_signpost',
-    name: 'Driftwood Signpost',
+    name: 'Odun Tabela',
     icon: 'reef_signpost',
     cost: 50,
-    description: 'Reveals Secret Grotto and Healing Kelp hints clearly on Route Fork cards.'
+    description: 'Rota Ayrımı kartlarında Gizli Mağara ve İyileştirici Yosun ipuçlarını gösterir.'
   },
   {
     id: 'tidepool_sanctuary',
-    name: 'Tidepool Sanctuary',
+    name: 'Gelgit Sığınağı',
     icon: 'reef_sanctuary',
     cost: 65,
-    description: 'Guarantees an extra Healing Kelp cluster in Zones 2 and beyond.'
+    description: '2. bölge ve sonrasında fazladan bir İyileştirici Yosun kümesi garantiler.'
   },
   {
     id: 'reef_shrine',
-    name: 'Lantern Shrine',
+    name: 'Fener Mabedi',
     icon: 'reef_shrine',
     cost: 85,
-    description: 'Lets you pick 1 of 2 minor Starting Blessings before departing on an expedition.'
+    description: 'Yola çıkmadan önce 2 küçük Başlangıç Kutsamasından birini seçmeni sağlar.'
   }
 ];
 
@@ -166,22 +166,22 @@ export interface AchievementDef {
 }
 
 export const ACHIEVEMENTS: AchievementDef[] = [
-  { id: 'first_feast', name: 'First Feast', icon: 'ach_feast', description: 'Grow to Size Tier 2 in any expedition.' },
-  { id: 'picky_eater', name: 'Reef Gourmet', icon: 'ach_gourmet', description: 'Eat 4 different species in a single zone.' },
-  { id: 'smooth_sailing', name: 'Smooth Sailing', icon: 'ach_sail', description: 'Clear a zone without taking any damage.' },
-  { id: 'outsmarted', name: 'Clever Bait', icon: 'ach_bait', description: 'Bait Old Barnacle Maw or King Pelagia into a Coral Pillar.' },
-  { id: 'secret_seeker', name: 'Grotto Seeker', icon: 'ach_grotto', description: 'Discover a hidden Secret Grotto.' },
-  { id: 'hatchling_hero', name: 'Hatchling Hero', icon: 'ach_hatchling', description: 'Escort a lost baby fish safely to the exit.' },
-  { id: 'courier_tide', name: 'Tide Courier', icon: 'ach_courier', description: 'Deliver a Pearl Parcel to the exit reef.' },
-  { id: 'tiny_terror', name: 'Curious Mutation', icon: 'ach_mutation', description: 'Complete an expedition while carrying an Abyssal Mutation.' },
-  { id: 'reef_champion', name: 'Storm Calmer', icon: 'ach_champion', description: 'Complete a Standard Expedition and calm King Pelagia.' },
-  { id: 'deep_voyager', name: 'Deep Voyager', icon: 'ach_deep', description: 'Complete a 5-zone Deep Voyage.' },
-  { id: 'daily_navigator', name: 'Daily Navigator', icon: 'ach_daily', description: 'Complete a Daily or Weekly Tide challenge.' },
-  { id: 'full_journal', name: 'Ocean Naturalist', icon: 'ach_journal', description: 'Record 12 or more creatures in your Sea Journal.' }
+  { id: 'first_feast', name: 'İlk Şölen', icon: 'ach_feast', description: 'Herhangi bir seferde Boyut Kademesi 2’ye ulaş.' },
+  { id: 'picky_eater', name: 'Resif Gurmesi', icon: 'ach_gourmet', description: 'Tek bir bölgede 4 farklı tür ye.' },
+  { id: 'smooth_sailing', name: 'Hasarsız Yüzüş', icon: 'ach_sail', description: 'Bir bölgeyi hiç hasar almadan tamamla.' },
+  { id: 'outsmarted', name: 'Akıllı Tuzak', icon: 'ach_bait', description: 'Yaşlı Kabukçene veya Kral Pelagia’yı bir Mercan Sütununa çarptır.' },
+  { id: 'secret_seeker', name: 'Mağara Kaşifi', icon: 'ach_grotto', description: 'Gizli bir Mağara keşfet.' },
+  { id: 'hatchling_hero', name: 'Yavru Kahramanı', icon: 'ach_hatchling', description: 'Kayıp yavru balığı güvenle çıkışa ulaştır.' },
+  { id: 'courier_tide', name: 'Gelgit Kuryesi', icon: 'ach_courier', description: 'İnci Paketini çıkış resifine teslim et.' },
+  { id: 'tiny_terror', name: 'Meraklı Mutasyon', icon: 'ach_mutation', description: 'Bir Derinlik Mutasyonu taşırken seferi tamamla.' },
+  { id: 'reef_champion', name: 'Fırtına Yatıştırıcı', icon: 'ach_champion', description: 'Standart Seferi tamamla ve Kral Pelagia’yı sakinleştir.' },
+  { id: 'deep_voyager', name: 'Derinlik Gezgini', icon: 'ach_deep', description: '5 bölgelik Derin Yolculuğu tamamla.' },
+  { id: 'daily_navigator', name: 'Günlük Kaptan', icon: 'ach_daily', description: 'Günlük veya Haftalık Gelgit mücadelesini tamamla.' },
+  { id: 'full_journal', name: 'Okyanus Doğa Bilgini', icon: 'ach_journal', description: 'Deniz Günlüğüne 12 veya daha fazla canlı kaydet.' }
 ];
 
 export const STARTING_BLESSINGS = [
-  { id: 'bless_heart', name: 'Warm Tide', desc: '+1 Max Heart for this expedition', icon: 'heart' },
-  { id: 'bless_fins', name: 'Brisk Current', desc: '+10% Swim Speed & -15% Dash Cooldown', icon: 'upg_siphon' },
-  { id: 'bless_shells', name: 'Lucky Pearl', desc: '+20% Shell drops this expedition', icon: 'shell' }
+  { id: 'bless_heart', name: 'Ilık Gelgit', desc: 'Bu sefer için +1 Maks. Kalp', icon: 'heart' },
+  { id: 'bless_fins', name: 'Serin Akıntı', desc: '+%10 Yüzme Hızı ve -%15 Atılım Süresi', icon: 'upg_siphon' },
+  { id: 'bless_shells', name: 'Şanslı İnci', desc: 'Bu seferde +%20 Kabuk düşüşü', icon: 'shell' }
 ];

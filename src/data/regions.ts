@@ -26,10 +26,10 @@ export interface RegionDef {
 export const REGIONS: Record<RegionId, RegionDef> = {
   kelp_garden: {
     id: 'kelp_garden',
-    name: 'Sunlit Kelp Garden',
-    subtitle: 'Warm shallows & swaying emerald fronds',
+    name: 'Güneşli Yosun Bahçesi',
+    subtitle: 'Ilık sığlıklar ve salınan zümrüt yapraklar',
     description:
-      'Golden sunbeams filter through tall kelp forests. Plenty of hiding spots and gentle plankton blooms.',
+      'Altın güneş ışınları uzun yosun ormanlarından süzülür. Bol saklanma noktası ve nazik plankton sürüleri sunar.',
     topColor: '#1f7a8c',
     bottomColor: '#0e3d52',
     silhouetteColor: '#124e63',
@@ -46,10 +46,10 @@ export const REGIONS: Record<RegionId, RegionDef> = {
   },
   tide_pool: {
     id: 'tide_pool',
-    name: 'Moonlit Tide Pool',
-    subtitle: 'Silver-lavender lagoons & rhythmic tides',
+    name: 'Ay Işıklı Gelgit Havuzu',
+    subtitle: 'Gümüş-lavanta lagünler ve ritmik gelgitler',
     description:
-      'Cool moonlight shimmers over reversing tidal currents and drifting Moon Jellies.',
+      'Serin ay ışığı yön değiştiren akıntıların ve süzülen Ay Denizanalarının üzerinde parıldar.',
     topColor: '#2c4c7e',
     bottomColor: '#152242',
     silhouetteColor: '#1c2f57',
@@ -67,10 +67,10 @@ export const REGIONS: Record<RegionId, RegionDef> = {
   },
   shipwreck_maze: {
     id: 'shipwreck_maze',
-    name: 'Shipwreck Maze',
-    subtitle: 'Amber sunken hulls & guarded shell caches',
+    name: 'Batık Gemi Labirenti',
+    subtitle: 'Kehribar batık gövdeler ve korunan hazineler',
     description:
-      'Mossy timber ribs form winding corridors where Barnacle Crabs guard glinting shell caches.',
+      'Yosun tutmuş ahşap kaburgalar kıvrımlı koridorlar oluşturur; Midyeli Yengeçler parlayan kabuk zulalarını korur.',
     topColor: '#255f6b',
     bottomColor: '#122c38',
     silhouetteColor: '#193b47',
@@ -87,10 +87,10 @@ export const REGIONS: Record<RegionId, RegionDef> = {
   },
   biolume_trench: {
     id: 'biolume_trench',
-    name: 'Bioluminescent Trench',
-    subtitle: 'Deep indigo abyss lit by living lanterns',
+    name: 'Parıldayan Derin Çukur',
+    subtitle: 'Canlı fenerlerle aydınlanan lacivert uçurum',
     description:
-      'A velvety twilight trench. Eat glowing Lantern Krill to brighten your aura and spot lurking Anglers.',
+      'Kadifemsi bir alacakaranlık çukuru. Görüş haleni büyütmek için Fener Krili ye ve pusudaki Fenerbalıklarına dikkat et.',
     topColor: '#15224c',
     bottomColor: '#070b1f',
     silhouetteColor: '#0e1738',
@@ -107,10 +107,10 @@ export const REGIONS: Record<RegionId, RegionDef> = {
   },
   stormy_water: {
     id: 'stormy_water',
-    name: 'Stormy Open-Water',
-    subtitle: 'Rolling riptides & diving sea-hawk shadows',
+    name: 'Fırtınalı Açık Deniz',
+    subtitle: 'Hızlı akıntılar ve dalış yapan deniz kartalı gölgeleri',
     description:
-      'Fast ocean currents sweep across open water. Watch the surface for growing Sea-Hawk dive shadows!',
+      'Güçlü akıntılar açık denizde eser. Yüzeyde büyüyen Deniz Kartalı dalış gölgelerine karşı tetikte ol!',
     topColor: '#205166',
     bottomColor: '#0c2330',
     silhouetteColor: '#133342',
@@ -161,7 +161,7 @@ export function generateRouteFork(
 
   const calmOption: RouteOption = {
     id: 'calm',
-    label: 'Calm Current',
+    label: 'Sakin Akıntı',
     regionId: calmRegion,
     dangerLevel: 1,
     shellBonusMult: 1.0,
@@ -169,13 +169,13 @@ export function generateRouteFork(
     guaranteedGrotto: false,
     rareUpgradeBoost: false,
     description: isBossNext
-      ? 'Gentle waters with guaranteed Healing Kelp before facing King Pelagia.'
-      : 'Steadier currents, extra hiding kelp, and guaranteed Healing Kelp.'
+      ? 'Kral Pelagia ile karşılaşmadan önce garantili İyileştirici Yosun içeren sakin sular.'
+      : 'Daha dengeli akıntılar, bol saklanma yosunu ve garantili İyileştirici Yosun.'
   };
 
   const wildOption: RouteOption = {
     id: 'wild',
-    label: 'Wild Riptide',
+    label: 'Hırçın Girdap',
     regionId: wildRegion,
     dangerLevel: zoneIndex >= 2 ? 3 : 2,
     shellBonusMult: 1.4,
@@ -183,7 +183,7 @@ export function generateRouteFork(
     guaranteedGrotto: true,
     rareUpgradeBoost: true,
     description:
-      '+40% Shell rewards, a guaranteed Secret Grotto, and boosted Rare/Mutation upgrade odds.'
+      '+%40 Kabuk ödülü, garantili Gizli Mağara ve artırılmış Nadir/Mutasyon geliştirme şansı.'
   };
 
   return [calmOption, wildOption];

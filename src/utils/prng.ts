@@ -55,7 +55,7 @@ export function getDailySeed(date = new Date()): { seed: number; label: string; 
   const key = `daily-${y}-${m}-${d}`;
   return {
     seed: hashString(key),
-    label: `Daily Tide (${y}-${m}-${d})`,
+    label: `Günlük Gelgit (${y}-${m}-${d})`,
     key
   };
 }
@@ -69,7 +69,7 @@ export function getWeeklySeed(date = new Date()): { seed: number; label: string;
   const key = `weekly-${tmp.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
   return {
     seed: hashString(key),
-    label: `Weekly Tide (${tmp.getUTCFullYear()} W${String(weekNo).padStart(2, '0')})`,
+    label: `Haftalık Gelgit (${tmp.getUTCFullYear()} H${String(weekNo).padStart(2, '0')})`,
     key
   };
 }

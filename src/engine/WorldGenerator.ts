@@ -338,7 +338,7 @@ export function generateZoneWorld(params: ZoneGenParams): ZoneWorld {
     const cy = height * 0.5;
     guardian = {
       defId: isBossZone ? 'king_pelagia' : 'barnacle_maw',
-      name: isBossZone ? 'King Pelagia, Crowned Storm-Ray' : 'Old Barnacle Maw',
+      name: isBossZone ? 'Kral Pelagia, Taçlı Fırtına Vatozu' : 'Yaşlı Kabukçene',
       x: cx + 140,
       y: cy,
       vx: 0,
@@ -374,8 +374,8 @@ export function generateZoneWorld(params: ZoneGenParams): ZoneWorld {
     if (kind === 'eat_variety') {
       objective = {
         kind,
-        title: 'Reef Taster',
-        description: 'Eat 4 different species in this zone',
+        title: 'Resif Gurmesi',
+        description: 'Bu bölgede 4 farklı tür ye',
         progress: 0,
         target: 4,
         completed: false,
@@ -386,8 +386,8 @@ export function generateZoneWorld(params: ZoneGenParams): ZoneWorld {
     } else if (kind === 'no_damage') {
       objective = {
         kind,
-        title: 'Smooth Sailing',
-        description: 'Clear this zone without taking damage',
+        title: 'Hasarsız Yüzüş',
+        description: 'Bu bölgeyi hiç hasar almadan tamamla',
         progress: 1,
         target: 1,
         completed: false,
@@ -398,8 +398,8 @@ export function generateZoneWorld(params: ZoneGenParams): ZoneWorld {
     } else if (kind === 'find_grotto' && grotto) {
       objective = {
         kind,
-        title: 'Hidden Grotto',
-        description: 'Discover the Secret Grotto in this zone',
+        title: 'Gizli Mağara',
+        description: 'Bu bölgedeki Gizli Mağarayı keşfet',
         progress: 0,
         target: 1,
         completed: false,
@@ -423,11 +423,11 @@ export function generateZoneWorld(params: ZoneGenParams): ZoneWorld {
       };
       objective = {
         kind: escortKind === 'hatchling' ? 'escort_hatchling' : 'deliver_pearl',
-        title: escortKind === 'hatchling' ? 'Lost Hatchling' : 'Pearl Delivery',
+        title: escortKind === 'hatchling' ? 'Kayıp Yavru' : 'İnci Teslimatı',
         description:
           escortKind === 'hatchling'
-            ? 'Guide the lost baby fish to the Exit Gate'
-            : 'Carry the Pearl Parcel to the Exit Gate',
+            ? 'Kayıp yavru balığı Çıkış Kapısına ulaştır'
+            : 'İnci Paketini Çıkış Kapısına taşı',
         progress: 0,
         target: 1,
         completed: false,

@@ -139,6 +139,14 @@ body,
   color: #042419;
 }
 
+.btn-primary .ico path,
+.btn-primary .ico circle,
+.btn-primary .ico rect,
+.btn-gold .ico path,
+.btn-gold .ico circle {
+  stroke: #042419;
+}
+
 .btn-gold {
   background: linear-gradient(135deg, #fde047, #f59e0b);
   color: #2b1802;

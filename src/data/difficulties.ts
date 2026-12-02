@@ -16,36 +16,36 @@ export interface DifficultyDef {
 export const DIFFICULTIES: Record<DifficultyId, DifficultyDef> = {
   gentle: {
     id: 'gentle',
-    name: 'Gentle Current',
-    tagline: 'Cozy exploration with forgiving tides',
+    name: 'Hafif Akıntı',
+    tagline: 'Rahat keşif ve affedici gelgitler',
     extraHearts: 1,
     predatorSpeedMult: 0.85,
     hazardDensityMult: 0.78,
     shellMult: 0.85,
     rareBoost: false,
-    rulesSummary: ['+1 Starting Max Heart', '15% slower predators', '22% fewer hazards', '85% Shell rewards']
+    rulesSummary: ['+1 Başlangıç Maks. Kalp', '%15 daha yavaş avcılar', '%22 daha az tehlike', '%85 Kabuk ödülü']
   },
   living: {
     id: 'living',
-    name: 'Living Sea',
-    tagline: 'Balanced adventure & fair danger',
+    name: 'Canlı Deniz',
+    tagline: 'Dengeli macera ve adil tehlike',
     extraHearts: 0,
     predatorSpeedMult: 1.0,
     hazardDensityMult: 1.0,
     shellMult: 1.0,
     rareBoost: false,
-    rulesSummary: ['Standard Hearts & Growth', 'Standard predator speed', 'Standard Shell rewards']
+    rulesSummary: ['Standart Kalp ve Büyüme', 'Standart avcı hızı', 'Standart Kabuk ödülleri']
   },
   riptide: {
     id: 'riptide',
-    name: 'Riptide Challenge',
-    tagline: 'Lively threats & richer treasures',
+    name: 'Hırçın Gelgit',
+    tagline: 'Hareketli tehditler ve zengin hazineler',
     extraHearts: 0,
     predatorSpeedMult: 1.18,
     hazardDensityMult: 1.25,
     shellMult: 1.35,
     rareBoost: true,
-    rulesSummary: ['18% faster predators', '+25% hazard density', '+35% Shell rewards & boosted Rare odds']
+    rulesSummary: ['%18 daha hızlı avcılar', '+%25 tehlike yoğunluğu', '+%35 Kabuk ödülü ve Nadir şansı']
   }
 };
 
@@ -63,34 +63,34 @@ export interface TideModifier {
 const MODIFIERS: TideModifier[] = [
   {
     id: 'swift_currents',
-    name: 'Swift Currents',
-    description: 'All swimmers move 15% faster across the sea.',
+    name: 'Hızlı Akıntılar',
+    description: 'Denizdeki tüm yüzücüler %15 daha hızlı hareket eder.',
     speedMult: 1.15
   },
   {
     id: 'bountiful_bloom',
-    name: 'Bountiful Bloom',
-    description: '+35% Shell drops from all prey and caches.',
+    name: 'Bereketli Çiçeklenme',
+    description: 'Tüm avlardan ve zulalardan +%35 daha fazla Kabuk düşer.',
     shellMult: 1.35
   },
   {
     id: 'lantern_fog',
-    name: 'Twilight Mist',
-    description: 'A moody twilight settles over every region (+15% ambient shadow), +25% Shells.',
+    name: 'Alacakaranlık Sisi',
+    description: 'Her bölgeye gizemli bir alacakaranlık çöker (+%15 gölge), +%25 Kabuk.',
     extraDarkness: 0.15,
     shellMult: 1.25
   },
   {
     id: 'fierce_patrol',
-    name: 'Lively Patrols',
-    description: 'Predators swim 15% faster, but drop +30% more Shells.',
+    name: 'Hareketli Devriyeler',
+    description: 'Avcılar %15 daha hızlı yüzer, ancak +%30 daha fazla Kabuk bırakır.',
     predatorSpeedMult: 1.15,
     shellMult: 1.3
   },
   {
     id: 'mutation_tide',
-    name: 'Mutation Tide',
-    description: 'Your first upgrade offer guarantees an Abyssal Mutation.',
+    name: 'Mutasyon Gelgiti',
+    description: 'İlk geliştirme seçiminde mutlaka bir Derinlik Mutasyonu çıkar.',
     forceMutationFirst: true
   }
 ];

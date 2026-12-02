@@ -200,7 +200,7 @@ export class GameController {
         ? () => {
             this.saveManager.reset();
             this.audio.updateSettings(this.saveManager.getData().settings);
-            this.ui.showToast('Saved progression reset.');
+            this.ui.showToast('Kayıtlı ilerleme sıfırlandı.');
           }
         : undefined
     );
@@ -214,14 +214,14 @@ export class GameController {
     const player = createInitialPlayer(save.equipped.fish, 0, null);
     const world = generateTutorialWorld(rng);
     this.sim = this.createSimulation(player, world, 'living', rng);
-    this.ui.renderHud(this.sim, save.settings.masterMuted, 'Welcome! Swim around and eat 4 small treats.');
+    this.ui.renderHud(this.sim, save.settings.masterMuted, 'Hoş geldin! Etrafında yüz ve 4 küçük ikram ye.');
   }
 
   private finishTutorial(skipped = false): void {
     const save = this.saveManager.getData();
     save.tutorialCompleted = true;
     this.saveManager.save();
-    this.ui.showToast(skipped ? 'Tutorial skipped — welcome to Lantern Cove!' : 'Tutorial complete! Welcome to Lantern Cove!');
+    this.ui.showToast(skipped ? 'Eğitim atlandı — Fener Koyu’na hoş geldin!' : 'Eğitim tamamlandı! Fener Koyu’na hoş geldin!');
     this.showReef();
   }
 
@@ -343,7 +343,7 @@ export class GameController {
             return;
           }
           this.audio.playObjectiveComplete();
-          this.ui.showToast(`Objective Complete! +${rewardShells} Shells`);
+          this.ui.showToast(`Görev Tamamlandı! +${rewardShells} Kabuk`);
           if (kind === 'eat_variety') this.tryUnlockAchievement('picky_eater');
           if (kind === 'escort_hatchling') this.tryUnlockAchievement('hatchling_hero');
           if (kind === 'deliver_pearl') this.tryUnlockAchievement('courier_tide');
@@ -538,7 +538,7 @@ export class GameController {
       const def = ACHIEVEMENTS.find((a) => a.id === id);
       const label = def ? def.name : id;
       this.newAchievements.push(label);
-      this.ui.showToast(`Badge Unlocked: ${label}!`);
+      this.ui.showToast(`Rozet Açıldı: ${label}!`);
       this.saveManager.save();
     }
   }
